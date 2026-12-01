@@ -1,219 +1,185 @@
 import { useState } from "react";
+import { ArrowUpRight, BookOpen, CalendarDays, Droplets, Footprints, HandHeart, Info, Leaf, Map, MapPin, Recycle, Search, Sprout, Trees, Users, Waves, type LucideIcon } from "lucide-react";
 import { SEO } from "@/components/seo";
-import { PetaBentangGarut } from "@/components/raksa-bumi/peta-bentang-garut";
 import { PembukaRaksa } from "@/components/raksa-bumi/pembuka-raksa";
+import { AppShellRaksa } from "@/components/raksa-bumi/app-shell";
 import { BannerGeserRaksa } from "@/components/raksa-bumi/banner-geser";
-import { MenuGridRaksa } from "@/components/raksa-bumi/menu-grid";
-import { SimulasiAksiGarut } from "@/components/raksa-bumi/simulasi-aksi";
-import {
-  RAKSA_BUMI,
-  ZONA_FILTER,
-  filterProgramGarut,
-  raksaBumiConsultUrl,
-  raksaBumiProgramWaUrl,
-  type ZonaGarut,
-} from "@/data/raksa-bumi";
-import { Link } from "@/lib/wouter";
-import { ArrowLeft, ArrowUpRight, Check, MapPin } from "lucide-react";
+import { RAKSA_BUMI, ZONA_FILTER, filterProgramGarut, raksaBumiConsultUrl, type ZonaGarut } from "@/data/raksa-bumi";
+import { Link, navigate } from "@/lib/wouter";
 import raksaBumiLogoAsset from "@/assets/raksa-bumi-logo.jpg.asset.json";
+
 const raksaBumiLogo = raksaBumiLogoAsset.url;
 
+const MENU: { href: string; label: string; Icon: LucideIcon }[] = [
+  { href: "/raksa-bumi/raksa-leuweung", label: "Leuweung", Icon: Trees },
+  { href: "/raksa-bumi/raksa-cai", label: "Cai", Icon: Droplets },
+  { href: "/raksa-bumi/raksa-basisir", label: "Basisir", Icon: Waves },
+  { href: "/raksa-bumi/raksa-runtah", label: "Runtah", Icon: Recycle },
+  { href: "/raksa-bumi/jejak-plogging", label: "Plogging", Icon: Footprints },
+  { href: "/raksa-bumi/program", label: "Program", Icon: Leaf },
+  { href: "/raksa-bumi/peta", label: "Peta", Icon: Map },
+  { href: "/raksa-bumi/rancang", label: "Rancang", Icon: Sprout },
+  { href: "/raksa-bumi/gabung", label: "Gabung", Icon: HandHeart },
+  { href: "/raksa-bumi/tentang", label: "Tentang", Icon: Info },
+];
+
 export default function RaksaBumiPage() {
-  const [zonaAktif, setZonaAktif] = useState<ZonaGarut>("semua");
-  const daftarProgram = filterProgramGarut(zonaAktif);
-  const waUmum = raksaBumiConsultUrl();
+  const [cari, setCari] = useState("");
+  const [zona, setZona] = useState<ZonaGarut>("semua");
+  const hasil = filterProgramGarut(zona).filter((p) =>
+    `${p.namaSunda} ${p.judul} ${p.lokasiGarut}`.toLowerCase().includes(cari.trim().toLowerCase()),
+  );
 
   return (
-    <div className="na-page min-h-screen overflow-x-clip">
-      <PembukaRaksa logo={raksaBumiLogo} />
+    <AppShellRaksa>
       <SEO
         title="Raksa Bumi Garut — Program Lingkungan"
         description={RAKSA_BUMI.subjudul}
         keywords="Raksa Bumi Garut, program lingkungan Garut, tanam pohon, bersih sungai, acara minim sampah, kolaborasi CSR"
         path="/raksa-bumi"
       />
+      <PembukaRaksa logo={raksaBumiLogo} />
 
-      <header
-        className="sticky top-0 z-30 border-b backdrop-blur-md"
-        style={{ borderColor: "var(--na-border)", backgroundColor: "color-mix(in oklab, var(--na-bg) 88%, transparent)" }}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/program"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold transition hover:opacity-75"
-              style={{ color: "var(--na-muted)" }}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Program
-            </Link>
-            <span className="h-4 w-px" style={{ backgroundColor: "var(--na-border)" }} aria-hidden="true" />
-            <span className="inline-flex items-center gap-2 text-sm font-bold tracking-tight">
-              <img
-                src={raksaBumiLogo}
-                alt="Logo Raksa Bumi Garut"
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-lg object-cover"
-              />
-              {RAKSA_BUMI.nama}
-            </span>
+      {/* Kartu sampul bermerek */}
+      <section className="relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] shadow-xl">
+        <img src={RAKSA_BUMI.heroFoto} alt={RAKSA_BUMI.heroAlt} className="h-56 w-full object-cover sm:h-64" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--na-forest) 70%, transparent), transparent 55%)" }} />
+        <div className="absolute left-4 top-4 flex items-center gap-2.5">
+          <img src={raksaBumiLogo} alt="Logo Raksa Bumi Garut" width={56} height={56} className="h-14 w-14 rounded-2xl object-cover shadow-lg" />
+          <div style={{ color: "var(--na-hero-ink)" }}>
+            <h1 className="na-display text-[1.35rem] leading-none">Raksa Bumi</h1>
+            <p className="na-mono mt-1 text-[10px] uppercase tracking-[0.3em]" style={{ color: "var(--na-warm)" }}>Garut</p>
           </div>
-          <a
-            href={waUmum}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="na-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition"
-          >
-            Ikut Aksi <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
         </div>
-      </header>
+      </section>
 
-      <main>
+      {/* Pencarian */}
+      <label className="rb-search mt-4 flex items-center gap-3 rounded-2xl px-4 py-3">
+        <Search className="h-5 w-5 shrink-0" style={{ color: "var(--na-warm)" }} />
+        <span className="sr-only">Cari program</span>
+        <input
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") document.getElementById("program-slider")?.scrollIntoView({ behavior: "smooth" }); }}
+          placeholder="Cari program, lokasi, atau aksi"
+          className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:opacity-75"
+          style={{ color: "var(--na-forest-ink)" }}
+        />
+      </label>
+
+      {/* Kartu relawan */}
+      <section className="rb-card mt-4 rounded-3xl p-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="rb-ikon-bulat"><Users className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="na-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: "var(--na-muted)" }}>Raksa Bumi Relawan</p>
+              <p className="truncate text-sm font-bold">Gerakan Warga Garut</p>
+            </div>
+          </div>
+          <div className="rb-poin rounded-2xl px-3 py-2 text-right">
+            <p className="na-mono text-[9px] uppercase" style={{ color: "var(--na-accent)" }}>Program aktif</p>
+            <p className="na-display text-xl leading-none">{RAKSA_BUMI.program.length}</p>
+          </div>
+        </div>
+        <div className="mt-3 flex items-center gap-3 rounded-2xl border p-3" style={{ borderColor: "var(--na-border)" }}>
+          <span className="rb-ikon-bulat"><MapPin className="h-4 w-4" /></span>
+          <div className="min-w-0">
+            <p className="na-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: "var(--na-muted)" }}>Wilayah aksi</p>
+            <p className="truncate text-sm font-bold">Hulu · Sungai · Pesisir Selatan</p>
+          </div>
+        </div>
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Filter wilayah">
+          {ZONA_FILTER.map((z) => (
+            <button key={z.id} type="button" role="tab" aria-selected={zona === z.id} data-aktif={zona === z.id} onClick={() => setZona(z.id)} className="na-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold">
+              {z.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Banner geser */}
+      <div className="mt-4 overflow-hidden rounded-3xl shadow-lg">
         <BannerGeserRaksa logo={raksaBumiLogo} />
-        <MenuGridRaksa />
+      </div>
 
-        <PetaBentangGarut />
+      {/* Menu grid */}
+      <nav aria-label="Menu program" className="mt-6 grid grid-cols-5 gap-x-1 gap-y-4">
+        {MENU.map(({ href, label, Icon }) => (
+          <Link key={href} href={href} className="rb-menu-ikon flex flex-col items-center gap-1.5 text-center">
+            <span className="rb-menu-tile"><Icon className="h-6 w-6" /></span>
+            <span className="text-[11px] font-bold leading-tight">{label}</span>
+          </Link>
+        ))}
+      </nav>
 
-        <section id="program-garut" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--na-accent)" }}>
-                Program Khusus Garut
-              </p>
-              <h2 className="na-display mt-2 text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">
-                Lima Program yang Pas untuk Alam Garut
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter wilayah program Garut">
-              {ZONA_FILTER.map((zona) => (
-                <button
-                  key={zona.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={zonaAktif === zona.id}
-                  data-aktif={zonaAktif === zona.id}
-                  onClick={() => setZonaAktif(zona.id)}
-                  className="na-pill rounded-full px-4 py-2 text-xs font-bold transition"
-                >
-                  {zona.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {daftarProgram.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col overflow-hidden rounded-3xl border"
-                style={{ borderColor: "var(--na-border)", backgroundColor: "var(--na-surface)" }}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={item.foto}
-                    alt={item.fotoAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="na-hero-scrim absolute inset-0" />
-                  <div className="absolute bottom-4 left-5 right-5">
-                    <span className="na-mono text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: "var(--na-warm)" }}>
-                      {item.nomor} · {item.namaSunda}
-                    </span>
-                    <h3 className="na-display mt-1 text-2xl font-bold" style={{ color: "var(--na-hero-ink)" }}>
-                      {item.judul}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: "var(--na-accent)" }}>
-                    <MapPin className="h-3.5 w-3.5 shrink-0" /> {item.lokasiGarut}
-                  </p>
-                  <p className="mt-3 text-sm leading-6" style={{ color: "var(--na-ink)" }}>
-                    {item.ringkas}
-                  </p>
-                  <ul className="mt-4 space-y-1.5">
-                    {item.kegiatan.map((k) => (
-                      <li key={k} className="flex items-start gap-2 text-xs leading-5 sm:text-sm" style={{ color: "var(--na-muted)" }}>
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: "var(--na-accent)" }} />
-                        {k}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-6">
-                    <a
-                      href={raksaBumiProgramWaUrl(`${item.namaSunda} — ${item.judul}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline"
-                      style={{ color: "var(--na-accent)" }}
-                    >
-                      Ikut {item.namaSunda} <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <SimulasiAksiGarut />
-
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="na-display text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">Cara Bergabung</h2>
-            <p className="mt-3 text-sm leading-6 sm:text-base" style={{ color: "var(--na-muted)" }}>
-              Pilih jalur yang sesuai — tim kami akan membalas lewat WhatsApp untuk menyepakati jadwal dan kebutuhan kegiatan.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {RAKSA_BUMI.kolaborasi.map((jalur) => (
-              <div
-                key={jalur.id}
-                className="flex flex-col justify-between rounded-2xl border p-6"
-                style={{ borderColor: "var(--na-border)", backgroundColor: "var(--na-surface)" }}
-              >
-                <div>
-                  <h3 className="na-display text-2xl font-bold">{jalur.judul}</h3>
-                  <p className="mt-2.5 text-sm leading-6" style={{ color: "var(--na-muted)" }}>
-                    {jalur.ringkas}
-                  </p>
-                </div>
-                <a
-                  href={raksaBumiConsultUrl(jalur.id)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="na-btn-primary mt-6 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition"
-                >
-                  {jalur.aksi} <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t" style={{ borderColor: "var(--na-border)" }}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-xs sm:px-6 lg:px-8" style={{ color: "var(--na-muted)" }}>
-          <span className="inline-flex items-center gap-2.5 font-semibold" style={{ color: "var(--na-ink)" }}>
-            <img
-              src={raksaBumiLogo}
-              alt="Logo Raksa Bumi Garut"
-              loading="lazy"
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-lg object-cover"
-            />
-            {RAKSA_BUMI.nama} · Program Lingkungan
-          </span>
-          <Link href="/program" className="font-semibold underline-offset-4 hover:underline" style={{ color: "var(--na-accent)" }}>
-            Kembali ke semua Program
+      {/* Kartu cerita */}
+      <section className="rb-cerita relative mt-7 overflow-hidden rounded-3xl p-5">
+        <img src="/media/raksa-bumi/aksi-sungai-bersih.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
+        <div className="relative">
+          <span className="rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em]" style={{ borderColor: "var(--na-warm)", color: "var(--na-warm)" }}>Asal Gerakan</span>
+          <p className="na-mono mt-10 text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--na-forest-muted)" }}>Cerita dari lereng Garut</p>
+          <h2 className="na-display mt-1 text-[clamp(1.3rem,5vw,1.6rem)] leading-tight" style={{ color: "var(--na-forest-ink)" }}>“{RAKSA_BUMI.semboyan}”</h2>
+          <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--na-forest-muted)" }}>{RAKSA_BUMI.subjudul}</p>
+          <Link href="/raksa-bumi/tentang" className="mt-4 inline-flex items-center gap-1 text-xs font-bold" style={{ color: "var(--na-warm)" }}>
+            Kenali Raksa Bumi <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      {/* Kartu ajakan ganda (seperti kupon) */}
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <a href={raksaBumiConsultUrl()} target="_blank" rel="noopener noreferrer" className="rb-kupon rb-kupon-a rounded-2xl p-4">
+          <p className="na-mono text-[9px] uppercase tracking-[0.15em] opacity-80">Relawan</p>
+          <p className="na-display mt-1 text-2xl leading-none" style={{ color: "var(--na-warm)" }}>Ikut</p>
+          <p className="mt-1 text-xs font-bold">Turun langsung</p>
+          <p className="text-[10px] opacity-75">Daftar via WhatsApp</p>
+        </a>
+        <Link href="/raksa-bumi/gabung" className="rb-kupon rb-kupon-b rounded-2xl p-4">
+          <p className="na-mono text-[9px] uppercase tracking-[0.15em] opacity-80">Mitra & CSR</p>
+          <p className="na-display mt-1 text-2xl leading-none" style={{ color: "var(--na-warm)" }}>Kolab</p>
+          <p className="mt-1 text-xs font-bold">Program bersama</p>
+          <p className="text-[10px] opacity-75">Lihat jalur kerja sama</p>
+        </Link>
+      </div>
+
+      {/* Geser program */}
+      <section id="program-slider" className="mt-8">
+        <div className="flex items-end justify-between px-1">
+          <h2 className="na-display text-lg">Untuk aksi pertamamu</h2>
+          <Link href="/raksa-bumi/program" className="text-xs font-bold" style={{ color: "var(--na-accent)" }}>Lihat semua</Link>
+        </div>
+        {hasil.length === 0 ? (
+          <p className="mt-4 rounded-2xl border p-5 text-center text-sm" style={{ borderColor: "var(--na-border)", color: "var(--na-muted)" }}>Tidak ada program yang cocok.</p>
+        ) : (
+          <div className="-mx-3.5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-3">
+            {hasil.map((p) => (
+              <button key={p.id} type="button" onClick={() => navigate(`/raksa-bumi/${p.id}`)} className="rb-card w-[72%] shrink-0 snap-center overflow-hidden rounded-3xl text-left">
+                <img src={p.foto} alt={p.fotoAlt} loading="lazy" className="h-40 w-full object-cover" />
+                <div className="p-4">
+                  <p className="na-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: "var(--na-accent)" }}>{p.nomor} · {p.lokasiGarut}</p>
+                  <p className="na-display mt-1 text-base">{p.namaSunda}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs" style={{ color: "var(--na-muted)" }}>{p.judul}</p>
+                  <span className="na-btn-primary mt-3 flex w-full justify-center rounded-full py-2.5 text-xs font-bold">Lihat Program</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="rb-card mt-6 flex items-center gap-3 rounded-3xl p-4">
+        <span className="rb-ikon-bulat"><CalendarDays className="h-5 w-5" /></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold">Rancang aksi untuk timmu</p>
+          <p className="text-xs" style={{ color: "var(--na-muted)" }}>Pilih program dan jumlah peserta.</p>
+        </div>
+        <Link href="/raksa-bumi/rancang" className="na-btn-primary shrink-0 rounded-full px-4 py-2 text-xs font-bold">Mulai</Link>
+      </section>
+
+      <p className="mt-8 flex items-center justify-center gap-1.5 text-[11px]" style={{ color: "var(--na-muted)" }}>
+        <BookOpen className="h-3.5 w-3.5" /> {RAKSA_BUMI.nama} · <Link href="/program" className="font-bold underline">Program Nempo</Link>
+      </p>
+    </AppShellRaksa>
   );
 }
