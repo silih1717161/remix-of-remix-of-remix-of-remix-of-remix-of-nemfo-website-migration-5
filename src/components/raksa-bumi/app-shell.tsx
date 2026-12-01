@@ -15,7 +15,7 @@ export function AppShellRaksa({ children }: { children: ReactNode }) {
   const [lokasi] = useLocation();
   return (
     <div className="na-page rb-app min-h-screen overflow-x-clip">
-      <div className="mx-auto w-full max-w-md px-3.5 pb-32 pt-3">{children}</div>
+      <div className="mx-auto w-full max-w-md px-3.5 pb-32 pt-3 sm:max-w-2xl sm:px-5 lg:max-w-4xl lg:px-8 lg:pt-5">{children}</div>
       <nav aria-label="Menu Raksa Bumi" className="rb-bottomnav fixed inset-x-0 bottom-3 z-40 mx-auto grid w-[calc(100%-1.75rem)] max-w-[26rem] grid-cols-5 rounded-[1.6rem] p-1.5">
         {NAV.map(({ href, label, Icon, tengah }) => {
           const aktif = lokasi === href;

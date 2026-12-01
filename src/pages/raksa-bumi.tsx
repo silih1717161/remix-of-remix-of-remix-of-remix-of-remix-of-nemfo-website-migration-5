@@ -42,7 +42,7 @@ export default function RaksaBumiPage() {
 
       {/* Kartu sampul bermerek */}
       <section className="relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] shadow-xl">
-        <img src={RAKSA_BUMI.heroFoto} alt={RAKSA_BUMI.heroAlt} className="h-56 w-full object-cover sm:h-64" />
+        <img src={RAKSA_BUMI.heroFoto} alt={RAKSA_BUMI.heroAlt} className="h-[clamp(13rem,36vw,20rem)] w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--na-forest) 70%, transparent), transparent 55%)" }} />
         <div className="absolute left-4 top-4 flex items-center gap-2.5">
           <img src={raksaBumiLogo} alt="Logo Raksa Bumi Garut" width={56} height={56} className="h-14 w-14 rounded-2xl object-cover shadow-lg" />
@@ -53,6 +53,7 @@ export default function RaksaBumiPage() {
         </div>
       </section>
 
+      <div>
       {/* Pencarian */}
       <label className="rb-search mt-4 flex items-center gap-3 rounded-2xl px-4 py-3">
         <Search className="h-5 w-5 shrink-0" style={{ color: "var(--na-warm)" }} />
@@ -97,6 +98,7 @@ export default function RaksaBumiPage() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* Banner geser */}
       <div className="mt-4 overflow-hidden rounded-3xl shadow-lg">
@@ -104,7 +106,7 @@ export default function RaksaBumiPage() {
       </div>
 
       {/* Menu grid */}
-      <nav aria-label="Menu program" className="mt-6 grid grid-cols-5 gap-x-1 gap-y-4">
+      <nav aria-label="Menu program" className="mt-6 grid grid-cols-5 gap-x-1 gap-y-4 sm:grid-cols-10 sm:gap-x-2">
         {MENU.map(({ href, label, Icon }) => (
           <Link key={href} href={href} className="rb-menu-ikon flex flex-col items-center gap-1.5 text-center">
             <span className="rb-menu-tile"><Icon className="h-6 w-6" /></span>
@@ -128,7 +130,7 @@ export default function RaksaBumiPage() {
       </section>
 
       {/* Kartu ajakan ganda (seperti kupon) */}
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:gap-4">
         <a href={raksaBumiConsultUrl()} target="_blank" rel="noopener noreferrer" className="rb-kupon rb-kupon-a rounded-2xl p-4">
           <p className="na-mono text-[9px] uppercase tracking-[0.15em] opacity-80">Relawan</p>
           <p className="na-display mt-1 text-2xl leading-none" style={{ color: "var(--na-warm)" }}>Ikut</p>
@@ -152,9 +154,9 @@ export default function RaksaBumiPage() {
         {hasil.length === 0 ? (
           <p className="mt-4 rounded-2xl border p-5 text-center text-sm" style={{ borderColor: "var(--na-border)", color: "var(--na-muted)" }}>Tidak ada program yang cocok.</p>
         ) : (
-          <div className="-mx-3.5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-3">
+          <div className="-mx-3.5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-3 sm:-mx-5 sm:px-5 lg:-mx-8 lg:gap-4 lg:px-8">
             {hasil.map((p) => (
-              <button key={p.id} type="button" onClick={() => navigate(`/raksa-bumi/${p.id}`)} className="rb-card w-[72%] shrink-0 snap-center overflow-hidden rounded-3xl text-left">
+              <button key={p.id} type="button" onClick={() => navigate(`/raksa-bumi/${p.id}`)} className="rb-card w-[72%] shrink-0 snap-center sm:w-[44%] lg:w-[31%] overflow-hidden rounded-3xl text-left">
                 <img src={p.foto} alt={p.fotoAlt} loading="lazy" className="h-40 w-full object-cover" />
                 <div className="p-4">
                   <p className="na-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: "var(--na-accent)" }}>{p.nomor} · {p.lokasiGarut}</p>

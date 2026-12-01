@@ -23,7 +23,7 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
   const s = SLIDES[i]!;
 
   return (
-    <section className="relative h-[min(78vh,640px)] min-h-[460px] overflow-hidden" aria-roledescription="carousel" aria-label="Sorotan Raksa Bumi Garut">
+    <section className="relative h-[clamp(380px,68vw,540px)] overflow-hidden" aria-roledescription="carousel" aria-label="Sorotan Raksa Bumi Garut">
       {SLIDES.map((sl, n) => (
         <img key={n} src={sl.foto} alt={n === i ? sl.alt : ""} aria-hidden={n !== i}
           className="rb-slide-img absolute inset-0 h-full w-full object-cover" data-aktif={n === i} />
@@ -33,8 +33,8 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
         {i === 0 && <img src={logo} alt="" width={88} height={88} className="mb-4 h-20 w-20 rounded-2xl object-cover shadow-2xl sm:h-24 sm:w-24" />}
         <p className="na-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs" style={{ color: "var(--na-warm)" }}>{s.label}</p>
         {i === 0
-          ? <h1 className="na-display mt-3 max-w-3xl text-[clamp(1.6rem,5.5vw,3.25rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h1>
-          : <h2 className="na-display mt-3 max-w-3xl text-[clamp(1.5rem,5vw,3rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
+          ? <h1 className="na-display mt-3 max-w-3xl text-[clamp(1.5rem,5vw,2.75rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h1>
+          : <h2 className="na-display mt-3 max-w-3xl text-[clamp(1.4rem,4.6vw,2.5rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
         <p className="mt-3 text-[clamp(0.875rem,2.3vw,1.05rem)] font-semibold" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
         {s.href.startsWith("#")
           ? <a href={s.href} className="na-btn-light mt-6 rounded-full px-6 py-3 text-sm font-bold">{s.tombol}</a>
