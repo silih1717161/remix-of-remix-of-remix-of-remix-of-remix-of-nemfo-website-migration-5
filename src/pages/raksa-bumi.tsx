@@ -91,19 +91,19 @@ export default function RaksaBumiPage() {
               {RAKSA_BUMI.eyebrow}
             </p>
             <h1
-              className="na-display mt-3 max-w-3xl text-4xl uppercase leading-[1.05] sm:text-6xl lg:text-7xl"
+              className="na-display mt-3 max-w-3xl text-[clamp(1.6rem,5.5vw,3.25rem)] uppercase leading-[1.1]"
               style={{ color: "var(--na-hero-ink)" }}
             >
               {RAKSA_BUMI.judulUtama}
             </h1>
             <p
-              className="mt-3 text-base font-semibold sm:text-xl"
+              className="mt-3 text-[clamp(0.9rem,2.4vw,1.1rem)] font-semibold"
               style={{ color: "var(--na-warm)" }}
             >
               “{RAKSA_BUMI.semboyan}”
             </p>
             <p
-              className="mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg"
+              className="mx-auto mt-4 max-w-xl text-[clamp(0.875rem,2.2vw,1rem)] leading-relaxed"
               style={{ color: "var(--na-hero-muted)" }}
             >
               {RAKSA_BUMI.subjudul}
@@ -151,7 +151,7 @@ export default function RaksaBumiPage() {
               <p className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--na-accent)" }}>
                 Program Khusus Garut
               </p>
-              <h2 className="na-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="na-display mt-2 text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">
                 Lima Program yang Pas untuk Alam Garut
               </h2>
             </div>
@@ -233,7 +233,7 @@ export default function RaksaBumiPage() {
 
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="na-display text-3xl font-bold tracking-tight sm:text-4xl">Cara Bergabung</h2>
+            <h2 className="na-display text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">Cara Bergabung</h2>
             <p className="mt-3 text-sm leading-6 sm:text-base" style={{ color: "var(--na-muted)" }}>
               Pilih jalur yang sesuai — tim kami akan membalas lewat WhatsApp untuk menyepakati jadwal dan kebutuhan kegiatan.
             </p>

@@ -14,7 +14,7 @@ export function PetaBentangGarut() {
             <p className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--na-warm)" }}>
               Peta Bentang Alam Garut
             </p>
-            <h2 className="na-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="na-display mt-2 text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">
               Satu Garis Aksi: Dari Puncak Gunung ke Pesisir Selatan
             </h2>
           </div>

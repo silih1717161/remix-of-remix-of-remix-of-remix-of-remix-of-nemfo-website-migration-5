@@ -21,7 +21,7 @@ export function SimulasiAksiGarut() {
           <p className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--na-accent)" }}>
             Perancang Aksi Cepat
           </p>
-          <h2 className="na-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="na-display mt-2 text-[clamp(1.35rem,4vw,2.25rem)] leading-tight">
             Rancang Aksi Lingkungan untuk Tim, Sekolah, atau Komunitasmu
           </h2>
           <p className="mt-3 text-sm leading-6 sm:text-base" style={{ color: "var(--na-muted)" }}>
