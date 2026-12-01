@@ -2448,10 +2448,10 @@ html, body, #root {
 @media (min-width: 768px) {
   .rb-deck { aspect-ratio: 100 / 29; perspective: 1400px; }
   .rb-deck-card { width: 46%; backface-visibility: hidden; transform-origin: center; border-radius: 22px; }
-  .rb-deck-card[data-pos="tengah"] { transform: translate(-50%, -50%) scale(1.08); }
-  .rb-deck-card[data-pos="kiri"], .rb-deck-card[data-pos="kanan"] { visibility: visible; z-index: 1; opacity: .48; filter: saturate(.72); pointer-events: auto; }
-  .rb-deck-card[data-pos="kiri"] { transform: translate(-104%, -50%) rotateY(14deg) scale(.82); }
-  .rb-deck-card[data-pos="kanan"] { transform: translate(4%, -50%) rotateY(-14deg) scale(.82); }
+  .rb-deck-card[data-pos="tengah"] { transform: translate(-50%, -50%) scale(1.02); box-shadow: 0 18px 44px -20px rgba(15, 42, 30, .6); }
+  .rb-deck-card[data-pos="kiri"], .rb-deck-card[data-pos="kanan"] { visibility: visible; z-index: 1; opacity: .5; filter: saturate(.7); pointer-events: auto; }
+  .rb-deck-card[data-pos="kiri"] { transform: translate(-100%, -50%) rotateY(10deg); }
+  .rb-deck-card[data-pos="kanan"] { transform: translate(0%, -50%) rotateY(-10deg); }
   .rb-banner-heading { font-size: 22px; }
 }
 @media (min-width: 1280px) { .rb-banner-heading { font-size: 26px; } }
