@@ -16,7 +16,7 @@ const posisi = (n: number, i: number) => {
   return d === 0 ? "tengah" : d === 1 ? "kanan" : d === N - 1 ? "kiri" : "sembunyi";
 };
 
-/** Carousel 6 kartu: kartu tengah menonjol, dua di belakang pudar — semuanya di dalam bingkai. */
+/** Garut Beans banner composition with six environmental highlights. */
 export function BannerGeserRaksa({ logo }: { logo: string }) {
   const [i, setI] = useState(0);
   const [jalan, setJalan] = useState(false);
@@ -47,14 +47,11 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
               className="rb-deck-card overflow-hidden rounded-2xl">
               <img src={s.foto} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
               <div className="na-hero-scrim absolute inset-0" />
-              <div className="relative flex h-full flex-col items-center justify-end px-3 pb-3 text-center sm:px-5 sm:pb-5">
-                {n === 0 && <img src={logo} alt="" width={72} height={72} className="mb-1.5 hidden h-12 w-12 rounded-xl object-cover shadow-2xl sm:mb-3 sm:block sm:h-16 sm:w-16" />}
-                <p className="na-mono text-[9px] uppercase tracking-[0.18em] sm:text-[10px]" style={{ color: "var(--na-warm)" }}>{s.label}</p>
-                {n === 0
-                  ? <h2 className="na-display mt-1 text-sm uppercase leading-tight sm:text-xl lg:text-2xl" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>
-                  : <h2 className="na-display mt-1 text-sm uppercase leading-tight sm:text-xl lg:text-2xl" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
-                <p className="mt-0.5 hidden text-sm font-semibold sm:mt-2 sm:block" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
-                <Link href={s.href} tabIndex={p === "tengah" ? 0 : -1} className="na-btn-light mt-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm">{s.tombol}</Link>
+              <div className="rb-banner-copy relative flex h-full flex-col items-start justify-end p-4 sm:p-5">
+                <p className="rb-banner-label">{n === 0 ? "Raksa Bumi Garut" : s.label}</p>
+                <h2 className="na-display rb-banner-heading">{s.judul}</h2>
+                <p className="rb-banner-description">{s.teks}</p>
+                <Button asChild variant="ghost" className="na-btn-light rb-banner-link"><Link href={s.href} tabIndex={p === "tengah" ? 0 : -1}>{s.tombol}</Link></Button>
               </div>
               {p !== "tengah" && p !== "sembunyi" && (
                 <Button variant="ghost" type="button" onClick={() => pilih(n)} aria-label={`Tampilkan ${s.judul}`} className="rb-side-select absolute inset-0 z-10 h-full w-full cursor-pointer" />
