@@ -69,3 +69,4 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Tambahkan bonus merchandise Garut 1 paket per orang pada seluruh pilihan hotel klien Elnusa tanpa mengubah harga; diperiksa di ponsel dan komputer.
 - [x] Hapus bagian "Kebutuhan acara yang masih perlu dikonfirmasi" di halaman klien.
 - [x] DP 50% dan pelunasan H-3 acara; tabel pembayaran di bawah memakai nama dan total kartu pilihan hotel di atas.
+- [x] Raksa Bumi: banner geser, menu grid, halaman tiap program

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { SEO } from "@/components/seo";
 import { PetaBentangGarut } from "@/components/raksa-bumi/peta-bentang-garut";
 import { PembukaRaksa } from "@/components/raksa-bumi/pembuka-raksa";
+import { BannerGeserRaksa } from "@/components/raksa-bumi/banner-geser";
+import { MenuGridRaksa } from "@/components/raksa-bumi/menu-grid";
 import { SimulasiAksiGarut } from "@/components/raksa-bumi/simulasi-aksi";
 import {
   RAKSA_BUMI,
@@ -68,80 +70,8 @@ export default function RaksaBumiPage() {
       </header>
 
       <main>
-        <section className="relative flex min-h-[82vh] items-end overflow-hidden">
-          <img
-            src={RAKSA_BUMI.heroFoto}
-            alt={RAKSA_BUMI.heroAlt}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="na-hero-scrim absolute inset-0" />
-          <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-12 pt-24 text-center sm:px-6 sm:pb-16 lg:px-8">
-            <img
-              src={raksaBumiLogo}
-              alt=""
-              width={112}
-              height={112}
-              className="mb-5 h-24 w-24 rounded-3xl object-cover shadow-2xl ring-4 sm:h-28 sm:w-28"
-              style={{ ["--tw-ring-color" as string]: "color-mix(in oklab, var(--na-warm) 55%, transparent)" }}
-            />
-            <p
-              className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]"
-              style={{ color: "var(--na-warm)" }}
-            >
-              {RAKSA_BUMI.eyebrow}
-            </p>
-            <h1
-              className="na-display mt-3 max-w-3xl text-[clamp(1.6rem,5.5vw,3.25rem)] uppercase leading-[1.1]"
-              style={{ color: "var(--na-hero-ink)" }}
-            >
-              {RAKSA_BUMI.judulUtama}
-            </h1>
-            <p
-              className="mt-3 text-[clamp(0.9rem,2.4vw,1.1rem)] font-semibold"
-              style={{ color: "var(--na-warm)" }}
-            >
-              “{RAKSA_BUMI.semboyan}”
-            </p>
-            <p
-              className="mx-auto mt-4 max-w-xl text-[clamp(0.875rem,2.2vw,1rem)] leading-relaxed"
-              style={{ color: "var(--na-hero-muted)" }}
-            >
-              {RAKSA_BUMI.subjudul}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a
-                href="#rancang-aksi"
-                className="na-btn-light inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition"
-              >
-                Rancang Aksi di Garut
-              </a>
-              <a
-                href="#program-garut"
-                className="na-btn-outline-light inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold backdrop-blur-sm transition"
-              >
-                Lihat 5 Program
-              </a>
-            </div>
-
-            <div
-              className="mt-10 grid w-full grid-cols-3 gap-2 text-xs sm:max-w-2xl sm:gap-3"
-              style={{ color: "var(--na-hero-muted)" }}
-            >
-              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
-                <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Hulu</span>
-                <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Papandayan & Cikuray</span>
-              </div>
-              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
-                <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Tengah</span>
-                <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Cimanuk & Situ</span>
-              </div>
-              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
-                <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Hilir</span>
-                <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Santolo & Rancabuaya</span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <BannerGeserRaksa logo={raksaBumiLogo} />
+        <MenuGridRaksa />
 
         <PetaBentangGarut />
 

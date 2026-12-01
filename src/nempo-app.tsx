@@ -28,6 +28,7 @@ const ProgramPage = lazyWithRetry(() => import("@/pages/program"));
 const ClientAccessPage = lazyWithRetry(() => import("@/pages/client-access"));
 const ProgramPasarSeniPage = lazyWithRetry(() => import("@/pages/program-pasar-seni-garut"));
 const RaksaBumiPage = lazyWithRetry(() => import("@/pages/raksa-bumi"));
+const RaksaBumiProgramPage = lazyWithRetry(() => import("@/pages/raksa-bumi-program"));
 const PasarSeniGarut2026Page = lazyWithRetry(() => import("@/pages/pasar-seni-garut-2026"));
 const LombaPage = lazyWithRetry(() => import("@/pages/lomba"));
 const ContactPage = lazyWithRetry(() => import("@/pages/contact"));
@@ -145,6 +146,7 @@ function Router() {
       <Route path="/program" component={ProgramPage} />
       <Route path="/program/pasar-seni-garut" component={ProgramPasarSeniPage} />
       <Route path="/raksa-bumi" component={RaksaBumiPage} />
+      <Route path="/raksa-bumi/:program" component={RaksaBumiProgramPage} />
       <Route path="/pasar-seni-garut-2026" component={PasarSeniGarut2026Page} />
       <Route path="/lomba" component={LombaPage} />
       <Route path="/year-book/contoh">

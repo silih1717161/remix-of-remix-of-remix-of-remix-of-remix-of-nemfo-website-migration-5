@@ -40,6 +40,7 @@ import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as GgsHairStudioSplatRouteImport } from './routes/ggs-hair-studio.$'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
+import { Route as RaksaBumiProgramRouteImport } from './routes/raksa-bumi_.$program'
 import { Route as TourTravelKlienRouteImport } from './routes/tour-travel.klien'
 import { Route as YearBookEventRouteImport } from './routes/year-book.event'
 import { Route as YearBookGengGrupRouteImport } from './routes/year-book.geng-grup'
@@ -218,6 +219,11 @@ const ProgramPasarSeniGarutRoute = ProgramPasarSeniGarutRouteImport.update({
   path: '/program/pasar-seni-garut',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RaksaBumiProgramRoute = RaksaBumiProgramRouteImport.update({
+  id: '/raksa-bumi_/$program',
+  path: '/raksa-bumi/$program',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TourTravelKlienRoute = TourTravelKlienRouteImport.update({
   id: '/klien',
   path: '/klien',
@@ -374,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/raksa-bumi/$program': typeof RaksaBumiProgramRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -429,6 +436,7 @@ export interface FileRoutesByTo {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/raksa-bumi/$program': typeof RaksaBumiProgramRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -485,6 +493,7 @@ export interface FileRoutesById {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/raksa-bumi_/$program': typeof RaksaBumiProgramRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/raksa-bumi/$program'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/raksa-bumi/$program'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -652,6 +663,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/raksa-bumi_/$program'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -706,6 +718,7 @@ export interface RootRouteChildren {
   ApiBackupRoute: typeof ApiBackupRoute
   CmsSplatRoute: typeof CmsSplatRoute
   ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
+  RaksaBumiProgramRoute: typeof RaksaBumiProgramRoute
   YearBookEventRoute: typeof YearBookEventRoute
   YearBookGengGrupRoute: typeof YearBookGengGrupRoute
   YearBookKomunitasRoute: typeof YearBookKomunitasRoute
@@ -935,6 +948,13 @@ declare module '@tanstack/react-router' {
       path: '/program/pasar-seni-garut'
       fullPath: '/program/pasar-seni-garut'
       preLoaderRoute: typeof ProgramPasarSeniGarutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/$program': {
+      id: '/raksa-bumi_/$program'
+      path: '/raksa-bumi/$program'
+      fullPath: '/raksa-bumi/$program'
+      preLoaderRoute: typeof RaksaBumiProgramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tour-travel/klien': {
@@ -1200,6 +1220,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBackupRoute: ApiBackupRoute,
   CmsSplatRoute: CmsSplatRoute,
   ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
+  RaksaBumiProgramRoute: RaksaBumiProgramRoute,
   YearBookEventRoute: YearBookEventRoute,
   YearBookGengGrupRoute: YearBookGengGrupRoute,
   YearBookKomunitasRoute: YearBookKomunitasRoute,
