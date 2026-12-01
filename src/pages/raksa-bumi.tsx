@@ -101,12 +101,12 @@ export default function RaksaBumiPage() {
       </div>
 
       {/* Banner geser */}
-      <div className="-mx-3.5 mt-4 sm:-mx-6 lg:-mx-10">
+      <div className="mt-4">
         <BannerGeserRaksa logo={raksaBumiLogo} />
       </div>
 
       {/* Menu grid */}
-      <nav aria-label="Menu program" className="mt-6 grid grid-cols-5 gap-x-1 gap-y-4 sm:grid-cols-10 sm:gap-x-2">
+      <nav aria-label="Menu program" className="mt-6 grid grid-cols-6 gap-x-1 gap-y-4 sm:gap-x-2">
         {MENU.map(({ href, label, Icon }) => (
           <Link key={href} href={href} className="rb-menu-ikon flex flex-col items-center gap-1.5 text-center">
             <span className="rb-menu-tile"><Icon className="h-6 w-6" /></span>

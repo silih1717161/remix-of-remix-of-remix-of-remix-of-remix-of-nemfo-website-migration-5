@@ -2420,7 +2420,7 @@ html, body, #root {
 .rb-card { background: var(--na-surface); border: 1px solid var(--na-border); box-shadow: 0 12px 28px -20px color-mix(in oklab, var(--na-forest) 60%, transparent); }
 .rb-ikon-bulat { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 999px; background: var(--na-band); color: var(--na-accent); }
 .rb-poin { background: color-mix(in oklab, var(--na-warm) 18%, var(--na-surface)); border: 1px solid color-mix(in oklab, var(--na-warm) 45%, transparent); }
-.rb-menu-tile { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 1.1rem; color: var(--na-warm); background: linear-gradient(145deg, var(--na-forest-card), var(--na-forest)); box-shadow: 0 8px 18px -10px var(--na-forest), inset 0 1px 0 color-mix(in oklab, white 15%, transparent); transition: transform .2s ease; }
+.rb-menu-tile { display: grid; place-items: center; width: clamp(2.45rem, 12vw, 3.4rem); height: clamp(2.45rem, 12vw, 3.4rem); border-radius: 1.1rem; color: var(--na-warm); background: linear-gradient(145deg, var(--na-forest-card), var(--na-forest)); box-shadow: 0 8px 18px -10px var(--na-forest), inset 0 1px 0 color-mix(in oklab, white 15%, transparent); transition: transform .2s ease; }
 .rb-menu-ikon:hover .rb-menu-tile, .rb-menu-ikon:focus-visible .rb-menu-tile { transform: translateY(-3px); }
 .rb-cerita { background: var(--na-forest); box-shadow: 0 16px 32px -20px var(--na-forest); }
 .rb-kupon { position: relative; display: block; color: var(--na-forest-ink); box-shadow: 0 12px 24px -16px var(--na-forest); }
@@ -2434,11 +2434,14 @@ html, body, #root {
 .rb-nav-item[data-tengah="true"] .rb-nav-ikon { background: var(--na-forest); color: var(--na-warm); }
 .rb-nav-item[data-aktif="true"] { background: linear-gradient(145deg, var(--na-accent), var(--na-forest)); color: var(--na-forest-ink); }
 .rb-nav-item[data-aktif="true"] .rb-nav-ikon { background: color-mix(in oklab, white 18%, transparent); color: var(--na-forest-ink); }
-.rb-track { scrollbar-width: none; }
-.rb-track::-webkit-scrollbar { display: none; }
-.rb-kartu-slide { transition: transform .4s ease, opacity .4s ease; transform: scale(.84); opacity: .45; filter: saturate(.6); }
-.rb-kartu-slide[data-aktif="true"] { transform: scale(1); opacity: 1; filter: none; box-shadow: 0 24px 40px -18px color-mix(in oklab, var(--na-forest) 70%, transparent); z-index: 1; }
+/* Carousel Raksa Bumi: kartu tengah menonjol, dua di belakang pudar, semua di dalam bingkai */
+.rb-deck { position: relative; width: 100%; padding-bottom: 40.5%; }
+.rb-deck-card { position: absolute; top: 50%; left: 50%; width: 72%; aspect-ratio: 16 / 9; transform: translate(-50%, -50%); overflow: hidden; background: var(--na-forest); transition: transform .55s ease, opacity .55s ease, filter .55s ease; }
+.rb-deck-card[data-pos="tengah"] { z-index: 3; opacity: 1; filter: none; box-shadow: 0 26px 44px -20px color-mix(in oklab, var(--na-forest) 75%, transparent); }
+.rb-deck-card[data-pos="kiri"] { z-index: 1; width: 46%; transform: translate(-104%, -50%) scale(.94); opacity: .45; filter: saturate(.55); }
+.rb-deck-card[data-pos="kanan"] { z-index: 1; width: 46%; transform: translate(4%, -50%) scale(.94); opacity: .45; filter: saturate(.55); }
+.rb-deck-card[data-pos="sembunyi"] { z-index: 0; opacity: 0; transform: translate(-50%, -50%) scale(.82); pointer-events: none; }
 .rb-ctrl-terang { color: var(--na-forest); border-color: var(--na-border); background: var(--na-surface); }
 .rb-dot-terang { background: color-mix(in oklab, var(--na-forest) 25%, transparent); }
 .rb-dot-terang[data-aktif="true"] { background: var(--na-accent); }
-@media (prefers-reduced-motion: reduce) { .rb-kartu-slide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rb-deck-card { transition: none; } }

@@ -6,67 +6,66 @@ type Slide = { foto: string; alt: string; label: string; judul: string; teks: st
 
 const SLIDES: Slide[] = [
   { foto: RAKSA_BUMI.heroFoto, alt: RAKSA_BUMI.heroAlt, label: RAKSA_BUMI.eyebrow, judul: RAKSA_BUMI.judulUtama, teks: `“${RAKSA_BUMI.semboyan}”`, href: "/raksa-bumi/program", tombol: "Lihat Program" },
-  ...RAKSA_BUMI.program.slice(0, 2).map((p) => ({ foto: p.foto, alt: p.fotoAlt, label: `${p.nomor} · ${p.namaSunda}`, judul: p.judul, teks: p.lokasiGarut, href: `/raksa-bumi/${p.id}`, tombol: "Buka Program" })),
+  ...RAKSA_BUMI.program.map((p) => ({ foto: p.foto, alt: p.fotoAlt, label: `${p.nomor} · ${p.namaSunda}`, judul: p.judul, teks: p.lokasiGarut, href: `/raksa-bumi/${p.id}`, tombol: "Buka Program" })),
 ];
 
-/** Carousel 3 kartu dengan kartu samping mengintip (gaya Garut Beans). */
+const N = SLIDES.length;
+const posisi = (n: number, i: number) => {
+  const d = (n - i + N) % N;
+  return d === 0 ? "tengah" : d === 1 ? "kanan" : d === N - 1 ? "kiri" : "sembunyi";
+};
+
+/** Carousel 6 kartu: kartu tengah menonjol, dua di belakang pudar — semuanya di dalam bingkai. */
 export function BannerGeserRaksa({ logo }: { logo: string }) {
-  const track = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [jalan, setJalan] = useState(false);
+  const awal = useRef(0);
   useEffect(() => { setJalan(!window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
-
-  const geserKe = (n: number) => {
-    const el = track.current;
-    const kartu = el?.children[(n + SLIDES.length) % SLIDES.length] as HTMLElement | undefined;
-    if (el && kartu) el.scrollTo({ left: kartu.offsetLeft - (el.clientWidth - kartu.clientWidth) / 2, behavior: "smooth" });
-  };
   useEffect(() => {
     if (!jalan) return;
-    const id = setInterval(() => geserKe(i + 1), 5000);
+    const id = setInterval(() => setI((n) => (n + 1) % N), 5000);
     return () => clearInterval(id);
-  }, [jalan, i]);
+  }, [jalan]);
 
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const tengah = el.scrollLeft + el.clientWidth / 2;
-    let best = 0, jarak = Infinity;
-    Array.from(el.children).forEach((c, n) => {
-      const h = c as HTMLElement;
-      const d = Math.abs(h.offsetLeft + h.clientWidth / 2 - tengah);
-      if (d < jarak) { jarak = d; best = n; }
-    });
-    setI(best);
-  };
-  const manual = (n: number) => { setJalan(false); geserKe(n); };
+  const geser = (d: number) => { setJalan(false); setI((n) => (n + d + N) % N); };
+  const pilih = (n: number) => { setJalan(false); setI(n); };
 
   return (
     <section className="py-2" aria-roledescription="carousel" aria-label="Sorotan Raksa Bumi Garut">
-      <div ref={track} onScroll={onScroll} onPointerDown={() => setJalan(false)} onMouseEnter={() => setJalan(false)} onFocus={() => setJalan(false)} className="rb-track flex snap-x snap-mandatory gap-3 overflow-x-auto px-[6vw] sm:gap-4 sm:px-[16vw] lg:px-[24vw]">
-        {SLIDES.map((s, n) => (
-          <article key={n} aria-roledescription="slide" aria-label={`${n + 1} dari ${SLIDES.length}`} data-aktif={n === i}
-            className="rb-kartu-slide relative aspect-video w-[88vw] shrink-0 snap-center overflow-hidden rounded-2xl shadow-xl sm:w-[68vw] lg:w-[52vw]">
-            <img src={s.foto} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
-            <div className="na-hero-scrim absolute inset-0" />
-            <div className="relative flex h-full flex-col items-center justify-end px-4 pb-4 text-center sm:pb-6">
-              {n === 0 && <img src={logo} alt="" width={72} height={72} className="mb-2 hidden h-14 w-14 sm:block rounded-2xl object-cover shadow-2xl sm:h-16 sm:w-16" />}
-              <p className="na-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--na-warm)" }}>{s.label}</p>
-              {n === 0
-                ? <h1 className="na-display mt-2 text-[clamp(0.95rem,3.6vw,1.9rem)] lg:text-[1.75rem] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h1>
-                : <h2 className="na-display mt-2 text-[clamp(0.95rem,3.6vw,1.8rem)] lg:text-[1.65rem] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
-              <p className="mt-1 hidden text-[clamp(0.8rem,2vw,1rem)] font-semibold sm:block" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
-              <Link href={s.href} className="na-btn-light mt-2 rounded-full px-4 py-1.5 text-[11px] sm:mt-4 sm:px-5 sm:py-2.5 font-bold sm:text-sm">{s.tombol}</Link>
-            </div>
-          </article>
-        ))}
+      <div
+        className="rb-deck"
+        onPointerDown={(e) => { awal.current = e.clientX; setJalan(false); }}
+        onPointerUp={(e) => { const d = e.clientX - awal.current; if (Math.abs(d) > 40) geser(d < 0 ? 1 : -1); }}
+        onMouseEnter={() => setJalan(false)}
+        onFocus={() => setJalan(false)}
+      >
+        {SLIDES.map((s, n) => {
+          const p = posisi(n, i);
+          return (
+            <article key={n} data-pos={p} aria-roledescription="slide" aria-label={`${n + 1} dari ${N}`} aria-hidden={p === "sembunyi"}
+              className="rb-deck-card overflow-hidden rounded-2xl">
+              <img src={s.foto} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
+              <div className="na-hero-scrim absolute inset-0" />
+              <div className="relative flex h-full flex-col items-center justify-end px-3 pb-3 text-center sm:px-5 sm:pb-5">
+                {n === 0 && <img src={logo} alt="" width={72} height={72} className="mb-1.5 hidden h-12 w-12 rounded-xl object-cover shadow-2xl sm:mb-3 sm:block sm:h-16 sm:w-16" />}
+                <p className="na-mono text-[9px] uppercase tracking-[0.18em] sm:text-[10px]" style={{ color: "var(--na-warm)" }}>{s.label}</p>
+                {n === 0
+                  ? <h1 className="na-display mt-1 text-[clamp(0.9rem,3.2vw,1.8rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h1>
+                  : <h2 className="na-display mt-1 text-[clamp(0.9rem,3.2vw,1.7rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
+                <p className="mt-0.5 hidden text-[clamp(0.8rem,1.9vw,1rem)] font-semibold sm:mt-2 sm:block" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
+                <Link href={s.href} tabIndex={p === "tengah" ? 0 : -1} className="na-btn-light mt-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm">{s.tombol}</Link>
+              </div>
+              {p !== "tengah" && p !== "sembunyi" && (
+                <button type="button" onClick={() => pilih(n)} aria-label={`Tampilkan ${s.judul}`} className="absolute inset-0 z-10 cursor-pointer" />
+              )}
+            </article>
+          );
+        })}
       </div>
-      <div className="mt-3 flex items-center justify-center gap-3">
-        <div className="flex gap-1.5">
-          {SLIDES.map((_, n) => (
-            <button key={n} type="button" onClick={() => manual(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot rb-dot-terang" data-aktif={n === i} />
-          ))}
-        </div>
+      <div className="mt-3 flex items-center justify-center gap-1.5">
+        {SLIDES.map((s, n) => (
+          <button key={n} type="button" onClick={() => pilih(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot rb-dot-terang" data-aktif={n === i} />
+        ))}
       </div>
     </section>
   );
