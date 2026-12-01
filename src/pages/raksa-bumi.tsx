@@ -12,7 +12,8 @@ import {
 } from "@/data/raksa-bumi";
 import { Link } from "@/lib/wouter";
 import { ArrowLeft, ArrowUpRight, Check, MapPin } from "lucide-react";
-import raksaBumiLogo from "@/assets/raksa-bumi-logo-b.jpg";
+import raksaBumiLogoAsset from "@/assets/raksa-bumi-logo.jpg.asset.json";
+const raksaBumiLogo = raksaBumiLogoAsset.url;
 
 export default function RaksaBumiPage() {
   const [zonaAktif, setZonaAktif] = useState<ZonaGarut>("semua");
