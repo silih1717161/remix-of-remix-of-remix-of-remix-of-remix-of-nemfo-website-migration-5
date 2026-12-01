@@ -2341,6 +2341,11 @@ html, body, #root {
   --na-hero-muted: oklch(0.91 0.012 140);
   --na-scrim-top: oklch(0.16 0.03 155 / 0.42);
   --na-scrim-bottom: oklch(0.14 0.03 155 / 0.86);
+  --na-forest: oklch(0.22 0.045 156);
+  --na-forest-card: oklch(0.27 0.045 156);
+  --na-forest-border: oklch(0.36 0.045 154);
+  --na-forest-ink: oklch(0.97 0.008 140);
+  --na-forest-muted: oklch(0.82 0.018 145);
   background-color: var(--na-bg);
   color: var(--na-ink);
   font-family: "DM Sans", system-ui, sans-serif;
@@ -2367,4 +2372,18 @@ html, body, #root {
 }
 .na-btn-outline-light:hover {
   background-color: color-mix(in oklab, var(--na-ink) 46%, transparent);
+}
+.na-pill {
+  border: 1px solid var(--na-border);
+  background-color: var(--na-surface);
+  color: var(--na-muted);
+}
+.na-pill:hover {
+  border-color: var(--na-accent);
+  color: var(--na-ink);
+}
+.na-pill[data-aktif="true"] {
+  border-color: var(--na-accent);
+  background-color: var(--na-accent);
+  color: var(--na-accent-fg);
 }

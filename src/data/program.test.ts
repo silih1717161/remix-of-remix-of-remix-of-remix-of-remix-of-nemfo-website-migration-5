@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { cariProgram, geserSlideProgram, PROGRAM_NEMPO } from "./program";
-import { RAKSA_BUMI, raksaBumiConsultUrl } from "./raksa-bumi";
+import {
+  RAKSA_BUMI,
+  filterProgramGarut,
+  raksaBumiConsultUrl,
+  raksaBumiRencanaWaUrl,
+  rencanaAksiRaksaBumi,
+} from "./raksa-bumi";
 import manifest from "@/program/pasar-seni-garut/manifest.json";
 
 describe("program Nempo", () => {
@@ -44,5 +50,15 @@ describe("Raksa Bumi Garut program", () => {
     const url = new URL(raksaBumiConsultUrl("csr"));
     expect(url.origin + url.pathname).toBe("https://wa.me/6285724981356");
     expect(url.searchParams.get("text")).toContain("Raksa Bumi Garut");
+  });
+
+  it("filters Garut environmental programs by landscape zone and plans tailored actions", () => {
+    expect(filterProgramGarut("semua")).toHaveLength(5);
+    expect(filterProgramGarut("pesisir").map((p) => p.id)).toEqual(["raksa-basisir"]);
+    const rencana = rencanaAksiRaksaBumi("raksa-leuweung", 100);
+    expect(rencana.estimasiDampak).toContain("200–300 bibit");
+    const wa = new URL(raksaBumiRencanaWaUrl(rencana));
+    expect(wa.searchParams.get("text")).toContain("Raksa Leuweung");
+    expect(wa.searchParams.get("text")).toContain("100 orang");
   });
 });
