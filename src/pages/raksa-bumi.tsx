@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SEO } from "@/components/seo";
 import { PetaBentangGarut } from "@/components/raksa-bumi/peta-bentang-garut";
+import { PembukaRaksa } from "@/components/raksa-bumi/pembuka-raksa";
 import { SimulasiAksiGarut } from "@/components/raksa-bumi/simulasi-aksi";
 import {
   RAKSA_BUMI,
@@ -22,6 +23,7 @@ export default function RaksaBumiPage() {
 
   return (
     <div className="na-page min-h-screen overflow-x-clip">
+      <PembukaRaksa logo={raksaBumiLogo} />
       <SEO
         title="Raksa Bumi Garut — Program Lingkungan"
         description={RAKSA_BUMI.subjudul}
