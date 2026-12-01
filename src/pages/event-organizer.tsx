@@ -10,6 +10,7 @@ import {
   Check, MapPin, ArrowRight, Plus, Minus, Users,
 } from "lucide-react";
 import { Burst, Reveal, Ring, SectionHead, StickerIcon, Squiggle, eoIconCss, hand } from "@/components/eo-style";
+import { EoStageLightsBg, EoStageScene } from "@/components/eo-stage-banner";
 import { eoTestimonials as testimonials } from "@/data/eo-testimonials";
 import { LO_ADDONS, LO_EXCLUSION_NOTE, LO_TARIFFS, loRupiah } from "@/data/liaison-officer";
 
@@ -99,43 +100,32 @@ export default function EventOrganizerPage() {
         <style>{eoIconCss}</style>
 
         {/* ── HERO ── */}
-        <section className="relative isolate overflow-hidden bg-brand px-6 pb-20 pt-14 text-primary-foreground sm:pt-20">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-foreground/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-primary-foreground/20 blur-3xl" />
-          <Burst className="wed-float pointer-events-none absolute left-[7%] top-16 h-8 w-8 text-primary-foreground/50" />
-          <Burst className="wed-float-slow pointer-events-none absolute right-[9%] top-24 h-10 w-10 text-primary-foreground/30" />
-          <Ring className="wed-wiggle pointer-events-none absolute left-[15%] bottom-24 h-6 w-6 text-brand-sky/70" />
-          <Ring className="wed-float pointer-events-none absolute right-[16%] bottom-28 h-8 w-8 text-primary-foreground/40" />
-
-          <div className="mx-auto max-w-5xl text-center">
-            <p className={`${hand} eo-hero text-2xl text-brand-sky sm:text-3xl`}>punya rencana acara?</p>
-            <h1 className="eo-hero mt-3 text-[38px] font-extrabold leading-[1.08] tracking-tight sm:text-6xl" style={{ animationDelay: "80ms" }}>
-              Nempo
-              <span className="mt-1 block text-brand-sky">Event Organizer</span>
+        <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#071124] via-brand-navy to-[#0c2340] pt-8 text-primary-foreground sm:pt-12" data-no-deer>
+          <EoStageLightsBg />
+          <div className="relative z-10 mx-auto max-w-3xl px-5 text-center">
+            <p className={`${hand} eo-hero text-xl text-brand-sky sm:text-2xl`}>punya rencana acara?</p>
+            <h1 className="eo-hero mt-1.5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl" style={{ animationDelay: "80ms" }}>
+              Nempo <span className="text-brand-sky">Event Organizer</span>
             </h1>
-            <p className="eo-hero mx-auto mt-6 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base" style={{ animationDelay: "160ms" }}>
-              Acara impianmu, kami yang urus dari awal sampai akhir — konsep kreatif, vendor terpercaya, dan tim lapangan berpengalaman di seluruh Jawa Barat.
+            <p className="eo-hero mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-primary-foreground/85 sm:text-sm" style={{ animationDelay: "140ms" }}>
+              Produksi panggung, lighting, konsep acara, dan tim lapangan se-Jawa Barat.
             </p>
-            <div className="eo-hero mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
-              <Button asChild size="lg" className="wed-sticker eo-btn-shine rounded-full bg-card px-7 text-brand hover:bg-card/90">
+            <div className="eo-hero mt-4 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "200ms" }}>
+              <Button asChild className="wed-sticker eo-btn-shine rounded-full bg-card px-5 text-brand hover:bg-card/90">
                 <a href="#paket">Lihat Paket EO <ArrowRight /></a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full border-primary-foreground/40 bg-primary-foreground/10 px-7 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground">
+              <Button asChild variant="outline" className="rounded-full border-primary-foreground/35 bg-primary-foreground/10 px-5 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground">
                 <a href={NEMPO_CONSULT_URL} target="_blank" rel="noopener noreferrer">Konsultasi Dulu</a>
               </Button>
             </div>
-            <div className="eo-hero mt-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "320ms" }}>
-              {packages.map((p, i) => (
-                <span key={p.name} className="wed-sticker inline-flex items-center gap-1.5 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold backdrop-blur">
-                  <Burst className={`h-3 w-3 ${i === 1 ? "text-brand-sky" : "text-primary-foreground/60"}`} />
-                  {p.name}
-                </span>
-              ))}
-            </div>
           </div>
 
-          <svg className="absolute bottom-0 left-0 w-full text-brand-sky" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden>
-            <path d="M0,32 C240,60 480,4 720,28 C960,52 1200,8 1440,32 L1440,60 L0,60 Z" fill="currentColor" />
+          <div className="relative -mt-1">
+            <EoStageScene />
+          </div>
+
+          <svg className="pointer-events-none absolute bottom-0 left-0 w-full text-brand-sky" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden>
+            <path d="M0,14 C240,26 480,2 720,12 C960,24 1200,4 1440,14 L1440,26 L0,26 Z" fill="currentColor" />
           </svg>
         </section>
 
