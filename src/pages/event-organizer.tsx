@@ -120,7 +120,7 @@ export default function EventOrganizerPage() {
             </div>
           </div>
 
-          <div className="relative -mt-1">
+          <div className="relative mt-2">
             <EoStageScene />
           </div>
 

@@ -7,6 +7,11 @@ const stageCss = `
 @keyframes eo-spark { 0% { opacity: 0; transform: translateY(14px) scale(0.6); } 40% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-28px) scale(1.1); } }
 @keyframes eo-crowd { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.2px); } }
 @keyframes eo-lamp-pulse { 0%,100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes eo-dj-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3.5px) rotate(2.5deg); } }
+@keyframes eo-dj-hype { 0%,100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-4px); } }
+@keyframes eo-dj-scratch { 0%,100% { transform: translateX(0) rotate(0deg); } 50% { transform: translateX(4px) rotate(6deg); } }
+@keyframes eo-vinyl-glint { 0%,100% { transform: translateX(-8px); opacity: 0.55; } 50% { transform: translateX(8px); opacity: 1; } }
+@keyframes eo-note { 0% { opacity: 0; transform: translate(0, 8px) scale(0.75); } 35% { opacity: 0.95; } 100% { opacity: 0; transform: translate(8px, -28px) scale(1.1); } }
 .eo-beam-1 { transform-origin: 18% 0%; animation: eo-sweep-a 7.2s ease-in-out infinite; }
 .eo-beam-2 { transform-origin: 38% 0%; animation: eo-sweep-c 6.4s ease-in-out -1.5s infinite; }
 .eo-beam-3 { transform-origin: 62% 0%; animation: eo-sweep-b 6.8s ease-in-out -2.2s infinite; }
@@ -18,9 +23,17 @@ const stageCss = `
 .eo-crowd-a { animation: eo-crowd 1.9s ease-in-out infinite; }
 .eo-crowd-b { animation: eo-crowd 2.3s ease-in-out -0.9s infinite; }
 .eo-lamp { animation: eo-lamp-pulse 2.2s ease-in-out infinite; }
+.eo-dj-head { transform-box: fill-box; transform-origin: 50% 85%; animation: eo-dj-bob 0.62s ease-in-out infinite; }
+.eo-dj-hype { transform-box: fill-box; transform-origin: left bottom; animation: eo-dj-hype 0.62s ease-in-out infinite; }
+.eo-dj-scratch { transform-box: fill-box; transform-origin: right top; animation: eo-dj-scratch 0.48s ease-in-out infinite; }
+.eo-vinyl-glint { animation: eo-vinyl-glint 0.9s ease-in-out infinite; }
+.eo-vinyl-glint-b { animation: eo-vinyl-glint 0.9s ease-in-out -0.45s infinite; }
+.eo-note-1 { transform-box: fill-box; transform-origin: center; animation: eo-note 2.4s ease-out infinite; }
+.eo-note-2 { transform-box: fill-box; transform-origin: center; animation: eo-note 2.8s ease-out -1.1s infinite; }
 @media (prefers-reduced-motion: reduce) {
   .eo-beam-1, .eo-beam-2, .eo-beam-3, .eo-beam-4, .eo-uplight-l, .eo-uplight-r,
-  .eo-eq-bar, .eo-spark, .eo-crowd-a, .eo-crowd-b, .eo-lamp {
+  .eo-eq-bar, .eo-spark, .eo-crowd-a, .eo-crowd-b, .eo-lamp,
+  .eo-dj-head, .eo-dj-hype, .eo-dj-scratch, .eo-vinyl-glint, .eo-vinyl-glint-b, .eo-note-1, .eo-note-2 {
     animation: none !important;
   }
 }
@@ -120,9 +133,14 @@ export function EoStageScene() {
       <svg
         viewBox="0 0 960 205"
         preserveAspectRatio="xMidYMax slice"
-        className="block h-[145px] w-full sm:h-[180px] md:h-[205px]"
+        className="block h-[155px] w-full sm:h-[195px] md:h-[245px]"
       >
         <defs>
+          <linearGradient id="eo-antler-gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFEFBE" />
+            <stop offset="45%" stopColor="#EFB43A" />
+            <stop offset="100%" stopColor="#8C5225" />
+          </linearGradient>
           <linearGradient id="eo-led-bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#0C2447" />
             <stop offset="50%" stopColor="#143A6E" />
@@ -177,8 +195,8 @@ export function EoStageScene() {
         <rect x="246" y="44" width="468" height="102" rx="10" fill="url(#eo-led-bg)" stroke="#38BDF8" strokeOpacity="0.55" strokeWidth="2" />
         <rect x="254" y="52" width="452" height="86" rx="6" fill="#08172E" opacity="0.55" />
 
-        {/* Equalizer animasi di layar LED */}
-        <g>
+        {/* Equalizer animasi di kiri-kanan layar LED (memberi ruang untuk rusa DJ di tengah) */}
+        <g opacity="0.55">
           {EQ_BARS.map((bar, i) => (
             <rect
               key={i}
@@ -188,7 +206,6 @@ export function EoStageScene() {
               height={bar.h}
               rx="4"
               fill="url(#eo-eq-fill)"
-              opacity="0.82"
               className="eo-eq-bar"
               style={{ "--eq-dur": bar.dur, "--eq-del": bar.del } as React.CSSProperties}
             />
@@ -203,6 +220,117 @@ export function EoStageScene() {
         {/* Pantulan cahaya di lantai panggung */}
         <ellipse cx="480" cy="162" rx="210" ry="12" fill="#38BDF8" opacity="0.2" />
         <ellipse cx="480" cy="154" rx="140" ry="6" fill="#FEF08A" opacity="0.24" />
+
+        {/* ── MASKOT RUSA NEMPO NGE-DJ DI TENGAH PANGGUNG ── */}
+        <g>
+          {/* Not musik melayang dari meja DJ */}
+          <g className="eo-note-1" fill="#FEF08A">
+            <circle cx="404" cy="76" r="4.2" />
+            <path d="M408 76 V59 L420 55 V72" fill="none" stroke="#FEF08A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="416" cy="72" r="4.2" />
+          </g>
+          <g className="eo-note-2" fill="#7DD3FC">
+            <circle cx="552" cy="72" r="4" />
+            <path d="M556 72 V55 L566 58" fill="none" stroke="#7DD3FC" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+
+          {/* Badan rusa di balik meja DJ */}
+          <path d="M452 126 C452 104 464 95 480 95 C496 95 508 104 508 126 Z" fill="#A9713F" stroke="#5A3A28" strokeWidth="2.4" />
+          <path d="M471 126 C471 112 475 106 480 106 C485 106 489 112 489 126 Z" fill="#F8EBD4" opacity="0.92" />
+
+          {/* Tangan kanan rusa terangkat seru (hype penonton) */}
+          <g className="eo-dj-hype">
+            <path d="M504 108 L528 84" stroke="#5A3A28" strokeWidth="10" strokeLinecap="round" />
+            <path d="M504 108 L528 84" stroke="#A9713F" strokeWidth="5.6" strokeLinecap="round" />
+            <circle cx="531" cy="81" r="6" fill="#8A5A31" stroke="#5A3A28" strokeWidth="2" />
+          </g>
+
+          {/* Tangan kiri rusa menggesek piringan vinyl */}
+          <g className="eo-dj-scratch">
+            <path d="M456 109 L434 119" stroke="#5A3A28" strokeWidth="9.5" strokeLinecap="round" />
+            <path d="M456 109 L434 119" stroke="#A9713F" strokeWidth="5.4" strokeLinecap="round" />
+            <circle cx="431" cy="120" r="5.5" fill="#8A5A31" stroke="#5A3A28" strokeWidth="2" />
+          </g>
+
+          {/* Kepala rusa + tanduk emas + headphone DJ */}
+          <g className="eo-dj-head">
+            {/* Tanduk emas khas maskot NEMPO */}
+            <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M469 66 C460 56 452 47 447 37 M460 56 L466 45 M453 47 L443 45" stroke="#5A3A28" strokeWidth="6" />
+              <path d="M469 66 C460 56 452 47 447 37 M460 56 L466 45 M453 47 L443 45" stroke="url(#eo-antler-gold)" strokeWidth="3.5" />
+              <path d="M491 66 C500 56 508 47 513 37 M500 56 L494 45 M507 47 L517 45" stroke="#5A3A28" strokeWidth="6" />
+              <path d="M491 66 C500 56 508 47 513 37 M500 56 L494 45 M507 47 L517 45" stroke="url(#eo-antler-gold)" strokeWidth="3.5" />
+            </g>
+
+            {/* Telinga */}
+            <ellipse cx="454" cy="74" rx="10" ry="5.2" transform="rotate(-20 454 74)" fill="#A9713F" stroke="#5A3A28" strokeWidth="2.2" />
+            <ellipse cx="455" cy="74.5" rx="5.2" ry="2.5" transform="rotate(-20 455 74.5)" fill="#F0A79E" opacity="0.65" />
+            <ellipse cx="506" cy="74" rx="10" ry="5.2" transform="rotate(20 506 74)" fill="#A9713F" stroke="#5A3A28" strokeWidth="2.2" />
+            <ellipse cx="505" cy="74.5" rx="5.2" ry="2.5" transform="rotate(20 505 74.5)" fill="#F0A79E" opacity="0.65" />
+
+            {/* Bando headphone DJ */}
+            <path d="M454 77 C454 57 506 57 506 77" fill="none" stroke="#1E293B" strokeWidth="6.5" strokeLinecap="round" />
+            <path d="M456 76 C456 59 504 59 504 76" fill="none" stroke="#38BDF8" strokeWidth="2.4" strokeLinecap="round" />
+
+            {/* Wajah rusa */}
+            <path d="M480 61 C494 61 504 69 504 80 C504 90 494 96 480 96 C466 96 456 90 456 80 C456 69 466 61 480 61 Z" fill="#B67D49" stroke="#5A3A28" strokeWidth="2.4" />
+
+            {/* Earcup headphone kiri & kanan menyala */}
+            <rect x="448" y="72" width="11" height="18" rx="5.5" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
+            <rect x="451" y="76" width="3.5" height="10" rx="1.8" fill="#FEF08A" />
+            <rect x="501" y="72" width="11" height="18" rx="5.5" fill="#1E293B" stroke="#F472B6" strokeWidth="2" />
+            <rect x="505.5" y="76" width="3.5" height="10" rx="1.8" fill="#FEF08A" />
+
+            {/* Kacamata / mata happy */}
+            <circle cx="470" cy="76" r="3.4" fill="#2E1A10" />
+            <circle cx="469" cy="75" r="1.2" fill="#FFFFFF" />
+            <circle cx="490" cy="76" r="3.4" fill="#2E1A10" />
+            <circle cx="489" cy="75" r="1.2" fill="#FFFFFF" />
+
+            {/* Moncong krem + hidung + senyum */}
+            <ellipse cx="480" cy="86" rx="11.5" ry="7.8" fill="#F8EBD4" stroke="#5A3A28" strokeWidth="1.6" />
+            <ellipse cx="480" cy="82.5" rx="4.6" ry="3.2" fill="#2E1A10" />
+            <ellipse cx="478.8" cy="81.6" rx="1.3" ry="0.6" fill="#FFFFFF" opacity="0.6" />
+            <path d="M475.5 89 Q480 93.2 484.5 89" fill="none" stroke="#5A3A28" strokeWidth="1.7" strokeLinecap="round" />
+
+            {/* Pipi merah muda */}
+            <ellipse cx="464" cy="84" rx="3.8" ry="2.2" fill="#F0A79E" opacity="0.65" />
+            <ellipse cx="496" cy="84" rx="3.8" ry="2.2" fill="#F0A79E" opacity="0.65" />
+          </g>
+
+          {/* Meja & Console DJ */}
+          <g>
+            {/* Deck turntable atas */}
+            <rect x="386" y="116" width="188" height="12" rx="4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.6" />
+            {/* Piringan vinyl kiri */}
+            <g>
+              <ellipse cx="426" cy="117" rx="22" ry="6" fill="#0F172A" stroke="#64748B" strokeWidth="1.5" />
+              <ellipse cx="426" cy="116" rx="15" ry="3.6" fill="none" stroke="#334155" strokeWidth="1" />
+              <ellipse cx="426" cy="116" rx="6.5" ry="2.1" fill="#FEF08A" />
+              <circle cx="426" cy="116" r="1.8" fill="#38BDF8" className="eo-vinyl-glint" />
+            </g>
+            {/* Piringan vinyl kanan */}
+            <g>
+              <ellipse cx="534" cy="117" rx="22" ry="6" fill="#0F172A" stroke="#64748B" strokeWidth="1.5" />
+              <ellipse cx="534" cy="116" rx="15" ry="3.6" fill="none" stroke="#334155" strokeWidth="1" />
+              <ellipse cx="534" cy="116" rx="6.5" ry="2.1" fill="#F472B6" />
+              <circle cx="534" cy="116" r="1.8" fill="#FEF08A" className="eo-vinyl-glint-b" />
+            </g>
+            {/* Mixer tengah menyala */}
+            <rect x="462" y="117" width="36" height="8" rx="2" fill="#0B192E" stroke="#FEF08A" strokeWidth="1.2" />
+            <circle cx="470" cy="121" r="1.8" fill="#38BDF8" />
+            <circle cx="480" cy="121" r="1.8" fill="#FEF08A" />
+            <circle cx="490" cy="121" r="1.8" fill="#F472B6" />
+
+            {/* Bodi depan booth DJ berlampu neon */}
+            <path d="M392 128 H568 L560 162 H400 Z" fill="#0B1B34" stroke="#38BDF8" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M402 134 H558 L552 156 H408 Z" fill="#10294E" stroke="#FEF08A" strokeOpacity="0.6" strokeWidth="1.2" />
+            {/* Garis neon & teks NEMPO di depan booth */}
+            <line x1="414" y1="145" x2="446" y2="145" stroke="#38BDF8" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="514" y1="145" x2="546" y2="145" stroke="#F472B6" strokeWidth="2.4" strokeLinecap="round" />
+            <text x="480" y="150" textAnchor="middle" fill="#FEF08A" fontSize="13" fontWeight="800" letterSpacing="2.5">NEMPO</text>
+          </g>
+        </g>
 
         {/* Lampu panggung (footlights) berderet di tepi depan */}
         {Array.from({ length: 13 }, (_, i) => (
