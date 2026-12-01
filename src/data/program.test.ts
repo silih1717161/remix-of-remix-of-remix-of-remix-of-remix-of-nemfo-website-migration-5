@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cariProgram, geserSlideProgram, PROGRAM_NEMPO } from "./program";
+import { RAKSA_BUMI, raksaBumiConsultUrl } from "./raksa-bumi";
 import manifest from "@/program/pasar-seni-garut/manifest.json";
 
 describe("program Nempo", () => {
@@ -26,5 +27,22 @@ describe("Garut Beans program", () => {
     expect(PROGRAM_NEMPO[1]?.slug).toBe("garut-beans");
     expect(cariProgram("garut-beans")?.tautanWeb).toBe("/garut-beans/");
     expect(cariProgram("garut-beans")?.terkunci).toBe(false);
+  });
+});
+
+describe("Raksa Bumi Garut program", () => {
+  it("is listed in Program as a website named Raksa Bumi Garut without Nempo in its name", () => {
+    const p = cariProgram("raksa-bumi");
+    expect(p?.judul).toBe("Raksa Bumi Garut");
+    expect(p?.tautanWeb).toBe("/raksa-bumi");
+    expect(p?.terkunci).toBe(false);
+    const text = [p?.judul, p?.mitra, RAKSA_BUMI.nama, RAKSA_BUMI.eyebrow].join(" ").toLowerCase();
+    expect(text).not.toContain("nempo");
+  });
+
+  it("builds official Nempo WhatsApp consultation links per collaboration track", () => {
+    const url = new URL(raksaBumiConsultUrl("csr"));
+    expect(url.origin + url.pathname).toBe("https://wa.me/6285724981356");
+    expect(url.searchParams.get("text")).toContain("Raksa Bumi Garut");
   });
 });

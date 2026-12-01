@@ -2324,3 +2324,47 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .install-app-banner { animation: none; }
 }
+
+/* Scoped editorial theme for the Nempo Alam environmental program web page. */
+.na-page {
+  --na-bg: oklch(0.98 0.008 145);
+  --na-surface: oklch(0.995 0.004 145);
+  --na-band: oklch(0.95 0.015 148);
+  --na-ink: oklch(0.22 0.035 155);
+  --na-muted: oklch(0.45 0.025 152);
+  --na-border: oklch(0.88 0.018 148);
+  --na-accent: oklch(0.43 0.11 152);
+  --na-accent-hover: oklch(0.37 0.1 152);
+  --na-accent-fg: oklch(0.985 0.005 145);
+  --na-warm: oklch(0.76 0.12 82);
+  --na-hero-ink: oklch(0.985 0.006 140);
+  --na-hero-muted: oklch(0.91 0.012 140);
+  --na-scrim-top: oklch(0.16 0.03 155 / 0.42);
+  --na-scrim-bottom: oklch(0.14 0.03 155 / 0.86);
+  background-color: var(--na-bg);
+  color: var(--na-ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+.na-display { font-family: "Playfair Display", Georgia, serif; }
+.na-mono { font-family: "Space Mono", ui-monospace, monospace; }
+.na-hero-scrim {
+  background: linear-gradient(180deg, var(--na-scrim-top) 0%, transparent 38%, var(--na-scrim-bottom) 100%);
+}
+.na-btn-primary {
+  background-color: var(--na-accent);
+  color: var(--na-accent-fg);
+}
+.na-btn-primary:hover { background-color: var(--na-accent-hover); }
+.na-btn-light {
+  background-color: var(--na-hero-ink);
+  color: var(--na-ink);
+}
+.na-btn-light:hover { opacity: 0.92; }
+.na-btn-outline-light {
+  border: 1px solid color-mix(in oklab, var(--na-hero-ink) 45%, transparent);
+  color: var(--na-hero-ink);
+  background-color: color-mix(in oklab, var(--na-ink) 28%, transparent);
+}
+.na-btn-outline-light:hover {
+  background-color: color-mix(in oklab, var(--na-ink) 46%, transparent);
+}

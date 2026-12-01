@@ -49,6 +49,22 @@ export const PROGRAM_NEMPO: ProgramNempo[] = [
     tautanWeb: "/garut-beans/",
     jenis: "Situs web",
   },
+  {
+    slug: "raksa-bumi",
+    judul: "Raksa Bumi Garut",
+    tagline: "Merawat alam Garut, mulai dari aksi nyata bersama komunitas",
+    ringkas:
+      "Program pelestarian lingkungan di Garut: penanaman pohon lokal, bersih sungai dan mata air, pendampingan acara minim sampah, serta edukasi ruang hijau bersama relawan, sekolah, dan mitra CSR.",
+    mitra: "Raksa Bumi Garut",
+    tahun: "2026",
+    lokasi: "Garut, Jawa Barat",
+    sampul: "/media/raksa-bumi/hero-raksa-bumi.webp",
+    jumlahSlide: 0,
+    terkunci: false,
+    sorotan: ["Tanam & rawat pohon", "Bersih sungai & mata air", "Acara minim sampah", "Kolaborasi CSR & relawan"],
+    tautanWeb: "/raksa-bumi",
+    jenis: "Situs web",
+  },
 ];
 
 export function cariProgram(slug: string): ProgramNempo | undefined {
