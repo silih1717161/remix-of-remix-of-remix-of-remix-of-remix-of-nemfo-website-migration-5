@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { Link } from "@/lib/wouter";
 import { RAKSA_BUMI } from "@/data/raksa-bumi";
 
@@ -63,13 +63,11 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
         ))}
       </div>
       <div className="mt-3 flex items-center justify-center gap-3">
-        <button type="button" onClick={() => manual(i - 1)} aria-label="Sebelumnya" className="rb-ctrl rb-ctrl-terang"><ChevronLeft className="h-4 w-4" /></button>
         <div className="flex gap-1.5">
           {SLIDES.map((_, n) => (
             <button key={n} type="button" onClick={() => manual(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot rb-dot-terang" data-aktif={n === i} />
           ))}
         </div>
-        <button type="button" onClick={() => manual(i + 1)} aria-label="Berikutnya" className="rb-ctrl rb-ctrl-terang"><ChevronRight className="h-4 w-4" /></button>
         <button type="button" onClick={() => setJalan((j) => !j)} aria-label={jalan ? "Jeda banner" : "Putar banner"} className="rb-ctrl rb-ctrl-terang">
           {jalan ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </button>
