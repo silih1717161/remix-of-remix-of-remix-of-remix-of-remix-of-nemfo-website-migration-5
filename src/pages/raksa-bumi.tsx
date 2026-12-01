@@ -41,8 +41,8 @@ export default function RaksaBumiPage() {
       <PembukaRaksa logo={raksaBumiLogo} />
 
       {/* Kartu sampul bermerek */}
-      <section className="relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] shadow-xl">
-        <img src={RAKSA_BUMI.heroFoto} alt={RAKSA_BUMI.heroAlt} className="h-[clamp(13rem,36vw,20rem)] w-full object-cover" />
+      <section className="relative -mx-3.5 -mt-3 overflow-hidden rounded-b-[2rem] shadow-xl sm:-mx-6 lg:-mx-10 lg:-mt-5">
+        <img src={RAKSA_BUMI.heroFoto} alt={RAKSA_BUMI.heroAlt} className="h-[clamp(14rem,40vw,26rem)] w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--na-forest) 70%, transparent), transparent 55%)" }} />
         <div className="absolute left-4 top-4 flex items-center gap-2.5">
           <img src={raksaBumiLogo} alt="Logo Raksa Bumi Garut" width={56} height={56} className="h-14 w-14 rounded-2xl object-cover shadow-lg" />
@@ -101,7 +101,7 @@ export default function RaksaBumiPage() {
       </div>
 
       {/* Banner geser */}
-      <div className="mt-4 overflow-hidden rounded-3xl shadow-lg">
+      <div className="-mx-3.5 mt-4 overflow-hidden shadow-lg sm:-mx-6 lg:-mx-10">
         <BannerGeserRaksa logo={raksaBumiLogo} />
       </div>
 
@@ -154,9 +154,9 @@ export default function RaksaBumiPage() {
         {hasil.length === 0 ? (
           <p className="mt-4 rounded-2xl border p-5 text-center text-sm" style={{ borderColor: "var(--na-border)", color: "var(--na-muted)" }}>Tidak ada program yang cocok.</p>
         ) : (
-          <div className="-mx-3.5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-3 sm:-mx-5 sm:px-5 lg:-mx-8 lg:gap-4 lg:px-8">
+          <div className="-mx-3.5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-3 sm:-mx-6 sm:px-6 lg:-mx-10 lg:gap-4 lg:px-10">
             {hasil.map((p) => (
-              <button key={p.id} type="button" onClick={() => navigate(`/raksa-bumi/${p.id}`)} className="rb-card w-[72%] shrink-0 snap-center sm:w-[44%] lg:w-[31%] overflow-hidden rounded-3xl text-left">
+              <button key={p.id} type="button" onClick={() => navigate(`/raksa-bumi/${p.id}`)} className="rb-card w-[72%] shrink-0 snap-center sm:w-[44%] lg:w-[31%] xl:w-[23%] overflow-hidden rounded-3xl text-left">
                 <img src={p.foto} alt={p.fotoAlt} loading="lazy" className="h-40 w-full object-cover" />
                 <div className="p-4">
                   <p className="na-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: "var(--na-accent)" }}>{p.nomor} · {p.lokasiGarut}</p>
