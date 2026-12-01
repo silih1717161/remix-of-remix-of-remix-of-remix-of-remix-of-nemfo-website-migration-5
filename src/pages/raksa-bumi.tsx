@@ -73,7 +73,15 @@ export default function RaksaBumiPage() {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="na-hero-scrim absolute inset-0" />
-          <div className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 lg:px-8">
+          <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-12 pt-24 text-center sm:px-6 sm:pb-16 lg:px-8">
+            <img
+              src={raksaBumiLogo}
+              alt=""
+              width={112}
+              height={112}
+              className="mb-5 h-24 w-24 rounded-3xl object-cover shadow-2xl ring-4 sm:h-28 sm:w-28"
+              style={{ ["--tw-ring-color" as string]: "color-mix(in oklab, var(--na-warm) 55%, transparent)" }}
+            />
             <p
               className="na-mono text-[11px] font-bold uppercase tracking-[0.2em]"
               style={{ color: "var(--na-warm)" }}
@@ -81,24 +89,24 @@ export default function RaksaBumiPage() {
               {RAKSA_BUMI.eyebrow}
             </p>
             <h1
-              className="na-display mt-3 max-w-3xl text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
+              className="na-display mt-3 max-w-3xl text-4xl uppercase leading-[1.05] sm:text-6xl lg:text-7xl"
               style={{ color: "var(--na-hero-ink)" }}
             >
               {RAKSA_BUMI.judulUtama}
             </h1>
             <p
-              className="na-display mt-3 text-lg italic sm:text-xl"
+              className="mt-3 text-base font-semibold sm:text-xl"
               style={{ color: "var(--na-warm)" }}
             >
               “{RAKSA_BUMI.semboyan}”
             </p>
             <p
-              className="mt-4 max-w-xl text-base leading-7 sm:text-lg"
+              className="mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg"
               style={{ color: "var(--na-hero-muted)" }}
             >
               {RAKSA_BUMI.subjudul}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#rancang-aksi"
                 className="na-btn-light inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition"
@@ -114,18 +122,18 @@ export default function RaksaBumiPage() {
             </div>
 
             <div
-              className="mt-10 grid grid-cols-3 gap-3 border-t pt-5 text-xs sm:max-w-2xl"
-              style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", color: "var(--na-hero-muted)" }}
+              className="mt-10 grid w-full grid-cols-3 gap-2 text-xs sm:max-w-2xl sm:gap-3"
+              style={{ color: "var(--na-hero-muted)" }}
             >
-              <div>
+              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
                 <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Hulu</span>
                 <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Papandayan & Cikuray</span>
               </div>
-              <div>
+              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
                 <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Tengah</span>
                 <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Cimanuk & Situ</span>
               </div>
-              <div>
+              <div className="rounded-2xl border px-2 py-3 backdrop-blur-md" style={{ borderColor: "color-mix(in oklab, var(--na-hero-ink) 22%, transparent)", backgroundColor: "color-mix(in oklab, var(--na-hero-ink) 8%, transparent)" }}>
                 <span className="na-mono block text-[10px] uppercase tracking-[0.15em]" style={{ color: "var(--na-warm)" }}>Hilir</span>
                 <span className="font-semibold" style={{ color: "var(--na-hero-ink)" }}>Santolo & Rancabuaya</span>
               </div>

@@ -2350,8 +2350,8 @@ html, body, #root {
   color: var(--na-ink);
   font-family: "DM Sans", system-ui, sans-serif;
 }
-.na-display { font-family: "Playfair Display", Georgia, serif; }
-.na-mono { font-family: "Space Mono", ui-monospace, monospace; }
+.na-display { font-family: "Poppins", "DM Sans", sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+.na-mono { font-family: "Poppins", "DM Sans", sans-serif; font-weight: 700; }
 .na-hero-scrim {
   background: linear-gradient(180deg, var(--na-scrim-top) 0%, transparent 38%, var(--na-scrim-bottom) 100%);
 }
