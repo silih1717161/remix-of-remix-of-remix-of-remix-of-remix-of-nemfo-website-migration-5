@@ -35,7 +35,7 @@ export function KepalaHalaman({ judul, label }: { judul: string; label?: string 
   return (
     <div className="px-1 pb-4 pt-2">
       {label && <p className="na-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--na-accent)" }}>{label}</p>}
-      <h1 className="na-display mt-1 text-[clamp(1.35rem,5vw,1.75rem)] leading-tight">{judul}</h1>
+      <h1 className="na-display mt-1 text-xl leading-tight sm:text-2xl">{judul}</h1>
     </div>
   );
 }

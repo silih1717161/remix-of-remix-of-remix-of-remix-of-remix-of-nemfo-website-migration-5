@@ -40,7 +40,12 @@ import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as GgsHairStudioSplatRouteImport } from './routes/ggs-hair-studio.$'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
-import { Route as RaksaBumiProgramRouteImport } from './routes/raksa-bumi_.$program'
+import { Route as RaksaBumiProgramIdRouteImport } from './routes/raksa-bumi_.$programId'
+import { Route as RaksaBumiGabungRouteImport } from './routes/raksa-bumi_.gabung'
+import { Route as RaksaBumiPetaRouteImport } from './routes/raksa-bumi_.peta'
+import { Route as RaksaBumiProgramRouteImport } from './routes/raksa-bumi_.program'
+import { Route as RaksaBumiRancangRouteImport } from './routes/raksa-bumi_.rancang'
+import { Route as RaksaBumiTentangRouteImport } from './routes/raksa-bumi_.tentang'
 import { Route as TourTravelKlienRouteImport } from './routes/tour-travel.klien'
 import { Route as YearBookEventRouteImport } from './routes/year-book.event'
 import { Route as YearBookGengGrupRouteImport } from './routes/year-book.geng-grup'
@@ -219,9 +224,34 @@ const ProgramPasarSeniGarutRoute = ProgramPasarSeniGarutRouteImport.update({
   path: '/program/pasar-seni-garut',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RaksaBumiProgramIdRoute = RaksaBumiProgramIdRouteImport.update({
+  id: '/raksa-bumi_/$programId',
+  path: '/raksa-bumi/$programId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaksaBumiGabungRoute = RaksaBumiGabungRouteImport.update({
+  id: '/raksa-bumi_/gabung',
+  path: '/raksa-bumi/gabung',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaksaBumiPetaRoute = RaksaBumiPetaRouteImport.update({
+  id: '/raksa-bumi_/peta',
+  path: '/raksa-bumi/peta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RaksaBumiProgramRoute = RaksaBumiProgramRouteImport.update({
-  id: '/raksa-bumi_/$program',
-  path: '/raksa-bumi/$program',
+  id: '/raksa-bumi_/program',
+  path: '/raksa-bumi/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaksaBumiRancangRoute = RaksaBumiRancangRouteImport.update({
+  id: '/raksa-bumi_/rancang',
+  path: '/raksa-bumi/rancang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaksaBumiTentangRoute = RaksaBumiTentangRouteImport.update({
+  id: '/raksa-bumi_/tentang',
+  path: '/raksa-bumi/tentang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TourTravelKlienRoute = TourTravelKlienRouteImport.update({
@@ -380,7 +410,12 @@ export interface FileRoutesByFullPath {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/raksa-bumi/$program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
+  '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
+  '/raksa-bumi/peta': typeof RaksaBumiPetaRoute
+  '/raksa-bumi/program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi/rancang': typeof RaksaBumiRancangRoute
+  '/raksa-bumi/tentang': typeof RaksaBumiTentangRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -436,7 +471,12 @@ export interface FileRoutesByTo {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/raksa-bumi/$program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
+  '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
+  '/raksa-bumi/peta': typeof RaksaBumiPetaRoute
+  '/raksa-bumi/program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi/rancang': typeof RaksaBumiRancangRoute
+  '/raksa-bumi/tentang': typeof RaksaBumiTentangRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -493,7 +533,12 @@ export interface FileRoutesById {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/raksa-bumi_/$program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi_/$programId': typeof RaksaBumiProgramIdRoute
+  '/raksa-bumi_/gabung': typeof RaksaBumiGabungRoute
+  '/raksa-bumi_/peta': typeof RaksaBumiPetaRoute
+  '/raksa-bumi_/program': typeof RaksaBumiProgramRoute
+  '/raksa-bumi_/rancang': typeof RaksaBumiRancangRoute
+  '/raksa-bumi_/tentang': typeof RaksaBumiTentangRoute
   '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
@@ -551,7 +596,12 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
-    | '/raksa-bumi/$program'
+    | '/raksa-bumi/$programId'
+    | '/raksa-bumi/gabung'
+    | '/raksa-bumi/peta'
+    | '/raksa-bumi/program'
+    | '/raksa-bumi/rancang'
+    | '/raksa-bumi/tentang'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -607,7 +657,12 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
-    | '/raksa-bumi/$program'
+    | '/raksa-bumi/$programId'
+    | '/raksa-bumi/gabung'
+    | '/raksa-bumi/peta'
+    | '/raksa-bumi/program'
+    | '/raksa-bumi/rancang'
+    | '/raksa-bumi/tentang'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -663,7 +718,12 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
-    | '/raksa-bumi_/$program'
+    | '/raksa-bumi_/$programId'
+    | '/raksa-bumi_/gabung'
+    | '/raksa-bumi_/peta'
+    | '/raksa-bumi_/program'
+    | '/raksa-bumi_/rancang'
+    | '/raksa-bumi_/tentang'
     | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
@@ -718,7 +778,12 @@ export interface RootRouteChildren {
   ApiBackupRoute: typeof ApiBackupRoute
   CmsSplatRoute: typeof CmsSplatRoute
   ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
+  RaksaBumiProgramIdRoute: typeof RaksaBumiProgramIdRoute
+  RaksaBumiGabungRoute: typeof RaksaBumiGabungRoute
+  RaksaBumiPetaRoute: typeof RaksaBumiPetaRoute
   RaksaBumiProgramRoute: typeof RaksaBumiProgramRoute
+  RaksaBumiRancangRoute: typeof RaksaBumiRancangRoute
+  RaksaBumiTentangRoute: typeof RaksaBumiTentangRoute
   YearBookEventRoute: typeof YearBookEventRoute
   YearBookGengGrupRoute: typeof YearBookGengGrupRoute
   YearBookKomunitasRoute: typeof YearBookKomunitasRoute
@@ -950,11 +1015,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramPasarSeniGarutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/raksa-bumi_/$program': {
-      id: '/raksa-bumi_/$program'
-      path: '/raksa-bumi/$program'
-      fullPath: '/raksa-bumi/$program'
+    '/raksa-bumi_/$programId': {
+      id: '/raksa-bumi_/$programId'
+      path: '/raksa-bumi/$programId'
+      fullPath: '/raksa-bumi/$programId'
+      preLoaderRoute: typeof RaksaBumiProgramIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/gabung': {
+      id: '/raksa-bumi_/gabung'
+      path: '/raksa-bumi/gabung'
+      fullPath: '/raksa-bumi/gabung'
+      preLoaderRoute: typeof RaksaBumiGabungRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/peta': {
+      id: '/raksa-bumi_/peta'
+      path: '/raksa-bumi/peta'
+      fullPath: '/raksa-bumi/peta'
+      preLoaderRoute: typeof RaksaBumiPetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/program': {
+      id: '/raksa-bumi_/program'
+      path: '/raksa-bumi/program'
+      fullPath: '/raksa-bumi/program'
       preLoaderRoute: typeof RaksaBumiProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/rancang': {
+      id: '/raksa-bumi_/rancang'
+      path: '/raksa-bumi/rancang'
+      fullPath: '/raksa-bumi/rancang'
+      preLoaderRoute: typeof RaksaBumiRancangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi_/tentang': {
+      id: '/raksa-bumi_/tentang'
+      path: '/raksa-bumi/tentang'
+      fullPath: '/raksa-bumi/tentang'
+      preLoaderRoute: typeof RaksaBumiTentangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tour-travel/klien': {
@@ -1220,7 +1320,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBackupRoute: ApiBackupRoute,
   CmsSplatRoute: CmsSplatRoute,
   ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
+  RaksaBumiProgramIdRoute: RaksaBumiProgramIdRoute,
+  RaksaBumiGabungRoute: RaksaBumiGabungRoute,
+  RaksaBumiPetaRoute: RaksaBumiPetaRoute,
   RaksaBumiProgramRoute: RaksaBumiProgramRoute,
+  RaksaBumiRancangRoute: RaksaBumiRancangRoute,
+  RaksaBumiTentangRoute: RaksaBumiTentangRoute,
   YearBookEventRoute: YearBookEventRoute,
   YearBookGengGrupRoute: YearBookGengGrupRoute,
   YearBookKomunitasRoute: YearBookKomunitasRoute,

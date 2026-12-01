@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Raksa Bumi menu sections use explicit leaf routes and shared browser-safe section metadata, while program details keep the dynamic route and the same navigation shell; why: every home menu has a real destination and consistent navigation without duplicating content.
 - Password-only team login may provision only the fixed shared identity after constant-time verification of a server-held secret and an error-checked empty-membership query, with manager access only; why: remix login remains simple without public signup, embedded credentials, or CMS escalation.
 - Owner-approved worksheet recovery lives in database JSON/SQL, restored explicitly with insert-only matching; client-only hotel offers have a server-only read fallback when a remix has no saved package; why: recovery travels with code without exposing internal prices, seeding on page load, or overwriting newer quotes.
 - Client-plan reads use the code-gated server-only recovery resolver for empty or unavailable Cloud data, cloning bundled snapshots and preferring successful saved quotes; why: remixes retain approved client content without public seeding, access bypasses, or overwriting later revisions.

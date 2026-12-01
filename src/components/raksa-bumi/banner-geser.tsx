@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/lib/wouter";
 import { RAKSA_BUMI } from "@/data/raksa-bumi";
+import { Button } from "@/components/ui/button";
 
 type Slide = { foto: string; alt: string; label: string; judul: string; teks: string; href: string; tombol: string };
 
@@ -42,7 +43,7 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
         {SLIDES.map((s, n) => {
           const p = posisi(n, i);
           return (
-            <article key={n} data-pos={p} aria-roledescription="slide" aria-label={`${n + 1} dari ${N}`} aria-hidden={p === "sembunyi"}
+            <article key={n} data-pos={p} aria-roledescription="slide" aria-label={`${n + 1} dari ${N}`} aria-hidden={p === "sembunyi"} inert={p === "sembunyi"}
               className="rb-deck-card overflow-hidden rounded-2xl">
               <img src={s.foto} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
               <div className="na-hero-scrim absolute inset-0" />
@@ -50,13 +51,13 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
                 {n === 0 && <img src={logo} alt="" width={72} height={72} className="mb-1.5 hidden h-12 w-12 rounded-xl object-cover shadow-2xl sm:mb-3 sm:block sm:h-16 sm:w-16" />}
                 <p className="na-mono text-[9px] uppercase tracking-[0.18em] sm:text-[10px]" style={{ color: "var(--na-warm)" }}>{s.label}</p>
                 {n === 0
-                  ? <h1 className="na-display mt-1 text-[clamp(0.9rem,3.2vw,1.8rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h1>
-                  : <h2 className="na-display mt-1 text-[clamp(0.9rem,3.2vw,1.7rem)] uppercase leading-[1.1]" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
-                <p className="mt-0.5 hidden text-[clamp(0.8rem,1.9vw,1rem)] font-semibold sm:mt-2 sm:block" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
+                  ? <h2 className="na-display mt-1 text-sm uppercase leading-tight sm:text-xl lg:text-2xl" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>
+                  : <h2 className="na-display mt-1 text-sm uppercase leading-tight sm:text-xl lg:text-2xl" style={{ color: "var(--na-hero-ink)" }}>{s.judul}</h2>}
+                <p className="mt-0.5 hidden text-sm font-semibold sm:mt-2 sm:block" style={{ color: "var(--na-hero-muted)" }}>{s.teks}</p>
                 <Link href={s.href} tabIndex={p === "tengah" ? 0 : -1} className="na-btn-light mt-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm">{s.tombol}</Link>
               </div>
               {p !== "tengah" && p !== "sembunyi" && (
-                <button type="button" onClick={() => pilih(n)} aria-label={`Tampilkan ${s.judul}`} className="absolute inset-0 z-10 cursor-pointer" />
+                <Button variant="ghost" type="button" onClick={() => pilih(n)} aria-label={`Tampilkan ${s.judul}`} className="rb-side-select absolute inset-0 z-10 h-full w-full cursor-pointer" />
               )}
             </article>
           );
@@ -64,7 +65,7 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
       </div>
       <div className="mt-3 flex items-center justify-center gap-1.5">
         {SLIDES.map((s, n) => (
-          <button key={n} type="button" onClick={() => pilih(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot rb-dot-terang" data-aktif={n === i} />
+          <Button variant="ghost" key={n} type="button" onClick={() => pilih(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot-control" data-aktif={n === i}><span className="rb-dot rb-dot-terang" data-aktif={n === i} /></Button>
         ))}
       </div>
     </section>

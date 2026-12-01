@@ -70,6 +70,6 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Hapus bagian "Kebutuhan acara yang masih perlu dikonfirmasi" di halaman klien.
 - [x] DP 50% dan pelunasan H-3 acara; tabel pembayaran di bawah memakai nama dan total kartu pilihan hotel di atas.
 - [x] Raksa Bumi: banner geser, menu grid, halaman tiap program
-- [ ] Raksa Bumi: carousel beranda jadi 6 kartu (pembuka + 5 program), kartu samping tetap di dalam bingkai konten
-- [ ] Raksa Bumi: menu grid 6 menu sebaris, sisanya lanjut ke baris bawah
-- [ ] Raksa Bumi: carousel beranda 6 kartu, kartu samping tidak terpotong di tepi frame
+- [x] Raksa Bumi: verifikasi carousel 6 kartu rasio 16:9 dan batas kartu samping di lima ukuran layar (360–1920 px).
+- [x] Raksa Bumi: menu grid 6 sebaris; halaman Program, Peta, Rancang, Gabung, serta Tentang lengkap dan terbuka.
+- [x] Raksa Bumi: menu bawah konsisten pada detail program; seluruh sepuluh menu, filter program, peta, dan rencana WhatsApp diuji.

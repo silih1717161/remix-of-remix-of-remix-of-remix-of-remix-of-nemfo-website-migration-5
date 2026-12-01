@@ -1,16 +1,21 @@
 import { ArrowLeft, ArrowUpRight, Check, MapPin } from "lucide-react";
 import { SEO } from "@/components/seo";
-import { Link, useParams } from "@/lib/wouter";
+import { Link, useLocation } from "@/lib/wouter";
+import { AppShellRaksa } from "@/components/raksa-bumi/app-shell";
+import RaksaBumiMenuPage from "@/pages/raksa-bumi-menu";
+import { cariHalamanRaksa } from "@/data/raksa-bumi-menu";
 import { RAKSA_BUMI, raksaBumiProgramWaUrl } from "@/data/raksa-bumi";
 import raksaBumiLogoAsset from "@/assets/raksa-bumi-logo.jpg.asset.json";
 
 export default function RaksaBumiProgramPage() {
-  const { program } = useParams<{ program: string }>();
+  const [lokasi] = useLocation();
+  const program = lokasi.split("/")[2] ?? "";
   const p = RAKSA_BUMI.program.find((x) => x.id === program);
   const lain = RAKSA_BUMI.program.filter((x) => x.id !== program);
+  if (cariHalamanRaksa(program)) return <RaksaBumiMenuPage key={program} halaman={program} />;
 
   return (
-    <div className="na-page min-h-screen overflow-x-clip">
+    <AppShellRaksa>
       <header className="sticky top-0 z-30 border-b backdrop-blur-md" style={{ borderColor: "var(--na-border)", backgroundColor: "color-mix(in oklab, var(--na-bg) 88%, transparent)" }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/raksa-bumi" className="inline-flex items-center gap-2 text-sm font-bold">
@@ -34,8 +39,8 @@ export default function RaksaBumiProgramPage() {
             <div className="na-hero-scrim absolute inset-0" />
             <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
               <p className="na-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: "var(--na-warm)" }}>Program {p.nomor}</p>
-              <h1 className="na-display mt-2 text-[clamp(1.75rem,6vw,3.25rem)] uppercase leading-[1.05]" style={{ color: "var(--na-hero-ink)" }}>{p.namaSunda}</h1>
-              <p className="mt-2 text-[clamp(0.95rem,2.5vw,1.15rem)] font-semibold" style={{ color: "var(--na-hero-muted)" }}>{p.judul}</p>
+              <h1 className="na-display mt-2 text-2xl uppercase leading-tight sm:text-3xl" style={{ color: "var(--na-hero-ink)" }}>{p.namaSunda}</h1>
+              <p className="mt-2 text-sm font-semibold sm:text-base" style={{ color: "var(--na-hero-muted)" }}>{p.judul}</p>
             </div>
           </section>
 
@@ -44,7 +49,7 @@ export default function RaksaBumiProgramPage() {
               <p className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--na-accent)" }}>
                 <MapPin className="h-4 w-4 shrink-0" /> {p.lokasiGarut}
               </p>
-              <p className="mt-4 text-[clamp(0.95rem,2.3vw,1.05rem)] leading-relaxed">{p.ringkas}</p>
+              <p className="mt-4 text-sm leading-relaxed sm:text-base">{p.ringkas}</p>
               <h2 className="na-display mt-8 text-xl">Kegiatan</h2>
               <ul className="mt-3 space-y-2.5">
                 {p.kegiatan.map((k) => (
@@ -75,6 +80,6 @@ export default function RaksaBumiProgramPage() {
           </section>
         </main>
       )}
-    </div>
+    </AppShellRaksa>
   );
 }

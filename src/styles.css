@@ -2350,7 +2350,7 @@ html, body, #root {
   color: var(--na-ink);
   font-family: "DM Sans", system-ui, sans-serif;
 }
-.na-display { font-family: "Poppins", "DM Sans", sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+.na-display { font-family: "Poppins", "DM Sans", sans-serif; font-weight: 800; letter-spacing: 0; }
 .na-mono { font-family: "Poppins", "DM Sans", sans-serif; font-weight: 700; }
 .na-hero-scrim {
   background: linear-gradient(180deg, var(--na-scrim-top) 0%, transparent 38%, var(--na-scrim-bottom) 100%);
@@ -2435,7 +2435,7 @@ html, body, #root {
 .rb-nav-item[data-aktif="true"] { background: linear-gradient(145deg, var(--na-accent), var(--na-forest)); color: var(--na-forest-ink); }
 .rb-nav-item[data-aktif="true"] .rb-nav-ikon { background: color-mix(in oklab, white 18%, transparent); color: var(--na-forest-ink); }
 /* Carousel Raksa Bumi: kartu tengah menonjol, dua di belakang pudar, semua di dalam bingkai */
-.rb-deck { position: relative; width: 100%; padding-bottom: 40.5%; }
+.rb-deck { position: relative; width: 100%; aspect-ratio: 100 / 40.5; touch-action: pan-y; }
 .rb-deck-card { position: absolute; top: 50%; left: 50%; width: 72%; aspect-ratio: 16 / 9; transform: translate(-50%, -50%); overflow: hidden; background: var(--na-forest); transition: transform .55s ease, opacity .55s ease, filter .55s ease; }
 .rb-deck-card[data-pos="tengah"] { z-index: 3; opacity: 1; filter: none; box-shadow: 0 26px 44px -20px color-mix(in oklab, var(--na-forest) 75%, transparent); }
 .rb-deck-card[data-pos="kiri"] { z-index: 1; width: 46%; transform: translate(-104%, -50%) scale(.94); opacity: .45; filter: saturate(.55); }
@@ -2445,3 +2445,15 @@ html, body, #root {
 .rb-dot-terang { background: color-mix(in oklab, var(--na-forest) 25%, transparent); }
 .rb-dot-terang[data-aktif="true"] { background: var(--na-accent); }
 @media (prefers-reduced-motion: reduce) { .rb-deck-card { transition: none; } }
+
+.rb-dot-control { min-height: 28px; height: 28px; width: 28px; padding: 0; border: 0; background: transparent; }
+.rb-dot-control:hover, .rb-side-select:hover { background: transparent; }
+.rb-side-select { padding: 0; border: 0; }
+.rb-section-header { display: flex; align-items: center; gap: .75rem; padding: .5rem 0 1.25rem; }
+.rb-section-kicker { font-size: .75rem; font-weight: 700; color: var(--na-accent); }
+.rb-section-muted { color: var(--na-muted); }
+.rb-about-cover { color: var(--na-hero-ink); }
+.rb-section-content > section > div { max-width: none; padding: 1.5rem 1rem; }
+.rb-section-content .na-display { font-size: 1.25rem; line-height: 1.35; }
+.rb-section-content button { white-space: normal; }
+@media (min-width: 640px) { .rb-section-content > section > div { padding: 2rem; } .rb-section-content .na-display { font-size: 1.5rem; } }
