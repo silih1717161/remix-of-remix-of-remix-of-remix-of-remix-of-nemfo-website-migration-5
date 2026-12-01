@@ -22,6 +22,7 @@ import { Route as LombaRouteImport } from './routes/lomba'
 import { Route as MerchandiseRouteImport } from './routes/merchandise'
 import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garut-2026'
 import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
+import { Route as RaksaBumiRouteImport } from './routes/raksa-bumi'
 import { Route as SosmedManagementRouteImport } from './routes/sosmed-management'
 import { Route as TalentRouteImport } from './routes/talent'
 import { Route as TeamRouteImport } from './routes/team'
@@ -125,6 +126,11 @@ const PasarSeniGarut2026Route = PasarSeniGarut2026RouteImport.update({
 const ProdukCustomRoute = ProdukCustomRouteImport.update({
   id: '/produk-custom',
   path: '/produk-custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaksaBumiRoute = RaksaBumiRouteImport.update({
+  id: '/raksa-bumi',
+  path: '/raksa-bumi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SosmedManagementRoute = SosmedManagementRouteImport.update({
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/produk-custom': typeof ProdukCustomRoute
+  '/raksa-bumi': typeof RaksaBumiRoute
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
@@ -406,6 +413,7 @@ export interface FileRoutesByTo {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/produk-custom': typeof ProdukCustomRoute
+  '/raksa-bumi': typeof RaksaBumiRoute
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
@@ -461,6 +469,7 @@ export interface FileRoutesById {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/produk-custom': typeof ProdukCustomRoute
+  '/raksa-bumi': typeof RaksaBumiRoute
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
@@ -517,6 +526,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/produk-custom'
+    | '/raksa-bumi'
     | '/sosmed-management'
     | '/talent'
     | '/team'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/produk-custom'
+    | '/raksa-bumi'
     | '/sosmed-management'
     | '/talent'
     | '/team'
@@ -625,6 +636,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/produk-custom'
+    | '/raksa-bumi'
     | '/sosmed-management'
     | '/talent'
     | '/team'
@@ -680,6 +692,7 @@ export interface RootRouteChildren {
   MerchandiseRoute: typeof MerchandiseRoute
   PasarSeniGarut2026Route: typeof PasarSeniGarut2026Route
   ProdukCustomRoute: typeof ProdukCustomRoute
+  RaksaBumiRoute: typeof RaksaBumiRoute
   SosmedManagementRoute: typeof SosmedManagementRoute
   TalentRoute: typeof TalentRoute
   TeamRoute: typeof TeamRoute
@@ -796,6 +809,13 @@ declare module '@tanstack/react-router' {
       path: '/produk-custom'
       fullPath: '/produk-custom'
       preLoaderRoute: typeof ProdukCustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raksa-bumi': {
+      id: '/raksa-bumi'
+      path: '/raksa-bumi'
+      fullPath: '/raksa-bumi'
+      preLoaderRoute: typeof RaksaBumiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sosmed-management': {
@@ -1166,6 +1186,7 @@ const rootRouteChildren: RootRouteChildren = {
   MerchandiseRoute: MerchandiseRoute,
   PasarSeniGarut2026Route: PasarSeniGarut2026Route,
   ProdukCustomRoute: ProdukCustomRoute,
+  RaksaBumiRoute: RaksaBumiRoute,
   SosmedManagementRoute: SosmedManagementRoute,
   TalentRoute: TalentRoute,
   TeamRoute: TeamRoute,
