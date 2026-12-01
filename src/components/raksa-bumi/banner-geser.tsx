@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { Link } from "@/lib/wouter";
 import { RAKSA_BUMI } from "@/data/raksa-bumi";
 
@@ -44,10 +43,10 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
 
   return (
     <section className="py-2" aria-roledescription="carousel" aria-label="Sorotan Raksa Bumi Garut">
-      <div ref={track} onScroll={onScroll} className="rb-track flex snap-x snap-mandatory gap-3 overflow-x-auto px-[11vw] sm:gap-4 sm:px-[19vw] lg:px-[27vw]">
+      <div ref={track} onScroll={onScroll} onPointerDown={() => setJalan(false)} onMouseEnter={() => setJalan(false)} onFocus={() => setJalan(false)} className="rb-track flex snap-x snap-mandatory gap-3 overflow-x-auto px-[6vw] sm:gap-4 sm:px-[16vw] lg:px-[24vw]">
         {SLIDES.map((s, n) => (
           <article key={n} aria-roledescription="slide" aria-label={`${n + 1} dari ${SLIDES.length}`} data-aktif={n === i}
-            className="rb-kartu-slide relative aspect-video w-[78vw] shrink-0 snap-center overflow-hidden rounded-2xl shadow-xl sm:w-[62vw] lg:w-[46vw]">
+            className="rb-kartu-slide relative aspect-video w-[88vw] shrink-0 snap-center overflow-hidden rounded-2xl shadow-xl sm:w-[68vw] lg:w-[52vw]">
             <img src={s.foto} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
             <div className="na-hero-scrim absolute inset-0" />
             <div className="relative flex h-full flex-col items-center justify-end px-4 pb-4 text-center sm:pb-6">
@@ -68,9 +67,6 @@ export function BannerGeserRaksa({ logo }: { logo: string }) {
             <button key={n} type="button" onClick={() => manual(n)} aria-label={`Slide ${n + 1}`} aria-current={n === i} className="rb-dot rb-dot-terang" data-aktif={n === i} />
           ))}
         </div>
-        <button type="button" onClick={() => setJalan((j) => !j)} aria-label={jalan ? "Jeda banner" : "Putar banner"} className="rb-ctrl rb-ctrl-terang">
-          {jalan ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
       </div>
     </section>
   );
