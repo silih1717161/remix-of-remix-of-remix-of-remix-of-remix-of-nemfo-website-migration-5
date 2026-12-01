@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Plus, Route, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Plus, Route, Users } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
 import coastUrl from "@/assets/tour-coast.webp";
@@ -61,27 +61,23 @@ export default function TourTravelPage() {
   return <Layout>
     <main className="travel-page travel-public bg-background text-foreground">
       <style>{eoIconCss}</style>
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-brand-navy via-brand to-brand pt-12 text-primary-foreground sm:pt-16" data-no-deer>
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-brand-navy via-brand to-brand pt-8 text-primary-foreground sm:pt-12" data-no-deer>
         <img src={landscapeUrl} alt="Lanskap perkebunan teh dan pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20 mix-blend-luminosity" fetchPriority="high" />
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-sky/20 blur-3xl" />
         <div className="pointer-events-none absolute left-[-60px] top-1/3 h-52 w-52 rounded-full bg-primary-foreground/15 blur-3xl" />
-        <Burst className="wed-float pointer-events-none absolute left-[7%] top-12 h-8 w-8 text-primary-foreground/45" />
-        <Burst className="wed-float-slow pointer-events-none absolute right-[9%] top-20 h-10 w-10 text-brand-sky/40" />
-        <Ring className="wed-wiggle pointer-events-none absolute left-[14%] top-44 h-6 w-6 text-brand-sky/60" />
-        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-          <p className={`${hand} eo-hero text-2xl text-brand-sky sm:text-3xl`}>mau jalan-jalan bareng?</p>
-          <h1 className="eo-hero mt-3 text-[38px] font-extrabold leading-[1.08] tracking-tight sm:text-6xl" style={{ animationDelay: "80ms" }}>Nempo<span className="mt-1 block text-brand-sky">{tourTravel.title}</span></h1>
-          <p className="eo-hero mx-auto mt-5 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base" style={{ animationDelay: "160ms" }}>{content.heroDescription}</p>
-          <div className="eo-hero mt-7 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
-            <Button size="lg" className="wed-sticker eo-btn-shine rounded-full bg-card px-7 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
-            <Button size="lg" className="wed-sticker eo-btn-shine rounded-full bg-primary px-7 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Wisata Jeep<ArrowRight /></Button>
-            <Button size="lg" variant="outline" className="rounded-full border-primary-foreground/40 bg-primary-foreground/10 px-7 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" onClick={() => scrollTo("travel-jeep")}>Lihat Wisata Jeep<ArrowDown /></Button>
-          </div>
-          <div className="eo-hero mt-6 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "320ms" }}>
-            {["Rute fleksibel", "Keluarga & rombongan", "Konsultasi langsung"].map((label, i) => <span key={label} className="wed-sticker inline-flex items-center gap-1.5 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold backdrop-blur"><Burst className={`h-3 w-3 ${i === 1 ? "text-brand-sky" : "text-primary-foreground/60"}`} />{label}</span>)}
+        <Burst className="wed-float pointer-events-none absolute left-[7%] top-8 h-7 w-7 text-primary-foreground/45" />
+        <Burst className="wed-float-slow pointer-events-none absolute right-[9%] top-14 h-9 w-9 text-brand-sky/40" />
+        <Ring className="wed-wiggle pointer-events-none absolute left-[5%] top-28 hidden h-5 w-5 text-brand-sky/60 sm:block" />
+        <div className="relative z-10 mx-auto max-w-3xl px-5 text-center">
+          <p className={`${hand} eo-hero text-xl text-brand-sky sm:text-2xl`}>mau jalan-jalan bareng?</p>
+          <h1 className="eo-hero mt-1.5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl" style={{ animationDelay: "80ms" }}>Nempo <span className="text-brand-sky">{tourTravel.title}</span></h1>
+          <p className="eo-hero mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-primary-foreground/90 sm:text-sm" style={{ animationDelay: "140ms" }}>Trip santai, wisata jeep Garut, dan outing rombongan sesuai rencanamu.</p>
+          <div className="eo-hero mt-4 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "200ms" }}>
+            <Button className="wed-sticker eo-btn-shine rounded-full bg-card px-5 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
+            <Button className="wed-sticker eo-btn-shine rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Jeep<ArrowRight /></Button>
           </div>
         </div>
-        <div className="relative">
+        <div className="relative -mt-2">
           <TravelDeerCar />
         </div>
         <svg className="pointer-events-none absolute bottom-0 left-0 w-full text-brand-sky" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden><path d="M0,16 C240,28 480,2 720,14 C960,26 1200,4 1440,16 L1440,28 L0,28 Z" fill="currentColor" /></svg>
