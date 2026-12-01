@@ -101,7 +101,7 @@ export default function RaksaBumiPage() {
       </div>
 
       {/* Banner geser */}
-      <div className="-mx-3.5 mt-4 overflow-hidden shadow-lg sm:-mx-6 lg:-mx-10">
+      <div className="-mx-3.5 mt-4 sm:-mx-6 lg:-mx-10">
         <BannerGeserRaksa logo={raksaBumiLogo} />
       </div>
 
